@@ -1,0 +1,19 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Node tooling (optional)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Apps Script / clasp (DO NOT commit real scriptId or tokens)
+.clasp.json
+.clasprc.json
+
+# IDE
+.vscode/
+.idea/
+

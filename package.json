@@ -1,0 +1,18 @@
+{
+  "name": "datazymes-certification-tracker-appsscript",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Google Apps Script web app for tracking certification roster in a Google Sheet.",
+  "scripts": {
+    "lint": "eslint \"**/*.{js,gs}\"",
+    "format:check": "prettier -c .",
+    "format": "prettier -w ."
+  },
+  "devDependencies": {
+    "eslint": "^9.11.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-googleappsscript": "^1.0.6",
+    "prettier": "^3.3.3"
+  }
+}
+

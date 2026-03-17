@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Datazymes · Databricks Select Partner Program</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:       #08090c;
+  --s1:       #0e1116;
+  --s2:       #141920;
+  --s3:       #1a2028;
+  --surface:  #1e252e;
+  --border:   #1e2530;
+  --border2:  #2a3340;
+  --text:     #f0f2f6;
+  --text2:    #8b95a8;
+  --text3:    #4a5568;
+  --accent:   #e8602a;
+  --accent-h: #f07038;
+  --accent-muted: rgba(232, 96, 42, 0.12);
+  --green:    #22c55e;
+  --blue:     #3b8fe8;
+  --purple:   #9d7ef0;
+  --yellow:   #f0b429;
+  --red:      #e05555;
+  --teal:     #14b8a6;
+  --radius-sm: 6px;
+  --radius:   8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow:  0 1px 3px rgba(0,0,0,.25);
+  --text-xs:  11px;
+  --text-sm:  12px;
+  --text-base: 14px;
+  --text-md:  15px;
+  --text-lg:  18px;
+  --text-xl:  22px;
+  --text-2xl: 28px;
+  --text-hero: 42px;
+  font-size: 14px;
+}
+
+/* ── LIGHT THEME ────────────────────────────────────── */
+html[data-theme="light"] {
+  --bg:       #f4f5f7;
+  --s1:       #ffffff;
+  --s2:       #eef0f4;
+  --s3:       #e4e7ec;
+  --surface:  #fafbfc;
+  --border:   #dde0e5;
+  --border2:  #cfd3da;
+  --text:     #1a1d24;
+  --text2:    #4e5563;
+  --text3:    #6b7280;
+  --accent:   #c94f1a;
+  --accent-h: #e8602a;
+  --accent-muted: rgba(201, 79, 26, 0.1);
+  --green:    #16a34a;
+  --blue:     #2563eb;
+  --purple:   #7c3aed;
+  --yellow:   #ca8a04;
+  --red:      #dc2626;
+  --teal:     #0d9488;
+  --shadow:   0 1px 2px rgba(0,0,0,.06);
+}
+html[data-theme="light"] .topbar { background: rgba(255,255,255,.96); }
+html[data-theme="light"] .sync-dot.synced { background: var(--green); }
+html[data-theme="light"] .sync-dot.syncing { background: var(--yellow); }
+html[data-theme="light"] .sync-dot.error { background: var(--red); }
+html[data-theme="light"] .a-orange { color: #b4531a; }
+html[data-theme="light"] .a-green { color: #15803d; }
+html[data-theme="light"] .a-blue { color: #1d4ed8; }
+html[data-theme="light"] .a-yellow { color: #a16207; }
+html[data-theme="light"] .a-red { color: #b91c1c; }
+html[data-theme="light"] tbody tr:hover td { background: rgba(0,0,0,.03); }
+html[data-theme="light"] tbody tr:hover td:nth-child(1),
+html[data-theme="light"] tbody tr:hover td:nth-child(2) { background: rgba(0,0,0,.03); }
+html[data-theme="light"] .row-saved td,
+html[data-theme="light"] .row-saved td:nth-child(1),
+html[data-theme="light"] .row-saved td:nth-child(2) { background: rgba(22,163,74,.08); }
+html[data-theme="light"] .row-dirty td { background: rgba(202,138,4,.06) !important; }
+
+/* ── RESET ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button { cursor: pointer; font-family: inherit; }
+input, select { font-family: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+.topbar {
+  position: sticky; top: 0; z-index: 300;
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--s1);
+  backdrop-filter: blur(16px);
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #c0401a);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #fff; letter-spacing: -.5px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.logo-text { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -.3px; }
+.logo-sep { color: var(--text3); font-weight: 400; margin: 0 4px; }
+.logo-sub { font-size: 13px; font-weight: 400; color: var(--text2); }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.sync-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--s2); border: 1px solid var(--border); border-radius: 20px;
+  padding: 4px 12px; font-size: var(--text-xs); color: var(--text2); font-weight: 500;
+}
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); flex-shrink: 0; transition: background .2s; }
+.sync-dot.syncing { background: var(--yellow); animation: blink .7s infinite; }
+.sync-dot.synced  { background: var(--green); }
+.sync-dot.error   { background: var(--red); }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.target-chip {
+  background: var(--accent-muted); border: 1px solid rgba(232,96,42,.28);
+  border-radius: 20px; padding: 4px 12px; font-size: var(--text-xs); font-weight: 600; color: var(--accent);
+}
+
+/* ── NAV ────────────────────────────────────────────── */
+.nav {
+  display: flex; padding: 0 24px; border-bottom: 1px solid var(--border);
+  background: var(--s1); overflow-x: auto; scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 14px 18px; font-size: 13px; font-weight: 500; color: var(--text2);
+  background: none; border: none; border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s; white-space: nowrap; letter-spacing: -.1px;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.nav-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── LAYOUT ─────────────────────────────────────────── */
+.page { display: none; padding: 24px; max-width: 1600px; margin: 0 auto; }
+.page.active { display: block; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.g5 { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+
+/* ── CARDS ──────────────────────────────────────────── */
+.card {
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.card-sm {
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; box-shadow: var(--shadow);
+}
+
+/* Hero KPI (points to goal) */
+.kpi-hero {
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-xl);
+  padding: 24px 28px; position: relative; overflow: hidden; box-shadow: var(--shadow);
+}
+.kpi-hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: .6;
+}
+.kpi-hero-grid { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }
+.ring {
+  width: 200px; height: 200px; border-radius: 999px;
+  background: conic-gradient(var(--accent) calc(var(--p,0) * 1%), var(--s3) 0);
+  box-shadow: inset 0 0 0 1px var(--border);
+  display: flex; align-items: center; justify-content: center;
+}
+.ring-inner {
+  width: 148px; height: 148px; border-radius: 999px;
+  background: var(--s1);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 14px;
+}
+.ring-kpi { font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: -2px; line-height: 1; }
+.ring-sub { font-size: var(--text-xs); color: var(--text3); margin-top: 6px; }
+.dash-hero-right { display: flex; flex-direction: column; gap: 12px; }
+.stacked {
+  height: 12px; width: 100%;
+  background: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.seg { height: 100%; }
+.seg.assoc { background: var(--accent); }
+.seg.prof  { background: var(--blue); }
+.seg.badge { background: var(--yellow); }
+.seg.other { background: var(--green); opacity: .6; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: var(--text-xs); color: var(--text2); }
+.lg { display: inline-flex; gap: 6px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 999px; background: var(--text3); }
+.dot.assoc { background: var(--accent); }
+.dot.prof  { background: var(--blue); }
+.dot.badge { background: var(--yellow); }
+.dot.other { background: var(--green); }
+.dash-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+.metric-card { background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 16px 14px; box-shadow: var(--shadow); }
+.metric-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.metric-ico { width: 28px; height: 28px; border-radius: 10px; display:flex; align-items:center; justify-content:center; font-size: 14px; border: 1px solid var(--border); background: var(--s2); color: var(--text2); }
+.metric-val { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+.metric-lbl { font-size: var(--text-sm); color: var(--text2); margin-top: 6px; }
+.metric-sub { font-size: var(--text-xs); color: var(--text3); margin-top: 6px; }
+.kpi-hero-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: var(--text-hero); font-weight: 700; line-height: 1; letter-spacing: -2px;
+  color: var(--accent); margin-bottom: 4px;
+}
+.kpi-hero-label { font-size: var(--text-sm); font-weight: 600; color: var(--text2); }
+.kpi-hero-sub { font-size: var(--text-xs); color: var(--text3); margin-top: 12px; }
+.kpi-hero .pbar { height: 8px; border-radius: 4px; margin-top: 12px; }
+.kpi-hero .pbar-fill { border-radius: 4px; }
+
+.kpi {
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 20px 20px 16px; position: relative; overflow: hidden; box-shadow: var(--shadow);
+}
+.kpi::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+}
+.kpi.c-orange::after { background: linear-gradient(90deg,var(--accent),transparent); opacity: .5; }
+.kpi.c-green::after  { background: linear-gradient(90deg,var(--green),transparent); opacity: .5; }
+.kpi.c-blue::after   { background: linear-gradient(90deg,var(--blue),transparent); opacity: .5; }
+.kpi.c-purple::after { background: linear-gradient(90deg,var(--purple),transparent); opacity: .5; }
+.kpi.c-yellow::after { background: linear-gradient(90deg,var(--yellow),transparent); opacity: .5; }
+
+.kpi-val {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -1px;
+  margin-bottom: 4px; color: var(--text);
+}
+.kpi-val.c-orange { color: var(--accent); }
+.kpi-val.c-green  { color: var(--green); }
+.kpi-val.c-blue   { color: var(--blue); }
+.kpi-val.c-purple { color: var(--purple); }
+.kpi-val.c-yellow { color: var(--yellow); }
+.kpi-label { font-size: var(--text-sm); font-weight: 500; color: var(--text2); }
+.kpi-sub { font-size: var(--text-xs); color: var(--text3); margin-top: 8px; }
+
+.pbar { background: var(--s3); border-radius: 4px; height: 4px; overflow: hidden; margin-top: 10px; }
+.pbar-fill { height: 100%; border-radius: 4px; transition: width .4s cubic-bezier(.4,0,.2,1); }
+
+/* ── SECTION LABEL ──────────────────────────────────── */
+.slabel {
+  font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text3); margin-bottom: 12px;
+}
+
+/* ── BADGES / CHIPS ─────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; padding: 2px 8px;
+  border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap;
+}
+.b-orange { background: rgba(232,96,42,.12); color: var(--accent);  border: 1px solid rgba(232,96,42,.22); }
+.b-green  { background: rgba(34,197,94,.12); color: var(--green);   border: 1px solid rgba(34,197,94,.22); }
+.b-blue   { background: rgba(59,143,232,.12);color: var(--blue);    border: 1px solid rgba(59,143,232,.22); }
+.b-purple { background: rgba(157,126,240,.12);color: var(--purple); border: 1px solid rgba(157,126,240,.22); }
+.b-yellow { background: rgba(240,180,41,.12); color: var(--yellow); border: 1px solid rgba(240,180,41,.22); }
+.b-gray   { background: rgba(62,79,104,.18);  color: var(--text2);  border: 1px solid var(--border); }
+.b-red    { background: rgba(224,85,85,.12);  color: var(--red);    border: 1px solid rgba(224,85,85,.22); }
+.b-teal   { background: rgba(20,184,166,.12); color: var(--teal);   border: 1px solid rgba(20,184,166,.22); }
+
+.tag {
+  display: inline-block; padding: 1px 6px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.t-orange { background: rgba(232,96,42,.15); color: var(--accent); }
+.t-green  { background: rgba(34,197,94,.15); color: var(--green); }
+.t-blue   { background: rgba(59,143,232,.15);color: var(--blue); }
+.t-purple { background: rgba(157,126,240,.15);color:var(--purple); }
+.t-yellow { background: rgba(240,180,41,.15); color: var(--yellow); }
+.t-gray   { background: rgba(62,79,104,.2);   color: var(--text2); }
+.t-red    { background: rgba(224,85,85,.15);  color: var(--red); }
+.t-teal   { background: rgba(20,184,166,.15); color: var(--teal); }
+
+/* ── ALERTS ─────────────────────────────────────────── */
+.alert {
+  border-radius: var(--radius); padding: 10px 14px; font-size: 13px;
+  display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; line-height: 1.5;
+}
+.a-orange { background: rgba(232,96,42,.07); border: 1px solid rgba(232,96,42,.18); color: #f0a080; }
+.a-green  { background: rgba(34,197,94,.07); border: 1px solid rgba(34,197,94,.18); color: #86efac; }
+.a-blue   { background: rgba(59,143,232,.07);border: 1px solid rgba(59,143,232,.18); color: #93c5fd; }
+.a-yellow { background: rgba(240,180,41,.07);border: 1px solid rgba(240,180,41,.18); color: #fde68a; }
+.a-red    { background: rgba(224,85,85,.1);  border: 1px solid rgba(224,85,85,.25); color: #f0a0a0; }
+
+/* ── TABLE ──────────────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius-lg); }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; padding: 9px 12px; font-size: 10px; font-weight: 700;
+  color: var(--text3); letter-spacing: .08em; text-transform: uppercase;
+  background: var(--s2); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+tbody td {
+  padding: 9px 12px; border-bottom: 1px solid rgba(30,37,53,.6);
+  font-size: 13px; vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(255,255,255,.013); }
+tbody tr.row-saved td { background: rgba(34,197,94,.06); }
+
+/* ── FORM CONTROLS ──────────────────────────────────── */
+.sel {
+  background: var(--s2); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 5px 8px; font-size: 12px; font-weight: 500;
+  cursor: pointer; outline: none; min-width: 130px; transition: border-color .15s;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233e4f68' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+  padding-right: 24px;
+}
+.sel:focus { border-color: var(--accent); }
+.sel option { background: var(--s2); }
+
+.inp {
+  background: var(--s2); border: 1px solid var(--border); border-radius: 6px;
+  color: var(--text); padding: 5px 8px; font-size: 12px; font-weight: 500;
+  outline: none; transition: border-color .15s;
+}
+.inp:focus { border-color: var(--accent); }
+.inp::placeholder { color: var(--text3); }
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+.btn {
+  padding: 6px 13px; border-radius: 6px; font-size: 12px; font-weight: 600;
+  border: none; transition: all .15s; letter-spacing: -.1px;
+}
+.btn-accent { background: var(--accent); color: #fff; }
+.btn-accent:hover { background: var(--accent-h); }
+.btn-accent:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-sm { padding: 5px 11px; font-size: var(--text-xs); }
+.btn-ghost { background: var(--s2); border: 1px solid var(--border); color: var(--text2); }
+.btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+.btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-icon { display: inline-flex; align-items: center; gap: 6px; }
+.inp:focus-visible, .sel:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+
+/* ── ROW-CHANGE INDICATOR ──────────────────────────── */
+.row-dirty td { background: rgba(240,180,41,.04) !important; }
+.row-dirty td:first-child { box-shadow: inset 2px 0 0 var(--yellow); }
+
+/* ── SETUP SCREEN ───────────────────────────────────── */
+.setup-overlay {
+  position: fixed; inset: 0; background: rgba(9,11,15,.95);
+  display: flex; align-items: center; justify-content: center; z-index: 500;
+  backdrop-filter: blur(8px);
+}
+.setup-box {
+  background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-xl);
+  padding: 40px; max-width: 520px; width: 90%; box-shadow: var(--shadow);
+}
+.setup-title { font-size: var(--text-xl); font-weight: 700; margin-bottom: 8px; letter-spacing: -.4px; }
+.setup-sub { color: var(--text2); font-size: var(--text-base); margin-bottom: 28px; line-height: 1.6; }
+.setup-step { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+.setup-n {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--s3);
+  border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--text2); flex-shrink: 0; margin-top: 1px;
+}
+.setup-step-body { font-size: 13px; line-height: 1.6; color: var(--text2); }
+.setup-step-body strong { color: var(--text); }
+.setup-field { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; }
+.setup-field label { font-size: 12px; font-weight: 600; color: var(--text2); }
+.setup-field input {
+  background: var(--s2); border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); padding: 10px 14px; font-size: 13px; outline: none; width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+}
+.setup-field input:focus { border-color: var(--accent); }
+.setup-btns { display: flex; gap: 10px; margin-top: 20px; }
+.setup-btns .btn { flex: 1; padding: 11px; font-size: 13px; }
+.setup-skip { background: var(--s2); border: 1px solid var(--border); color: var(--text2); }
+.setup-skip:hover { color: var(--text); }
+
+/* ── TIMELINE ────────────────────────────────────────── */
+.tl { position: relative; padding-left: 24px; }
+.tl::before {
+  content: ''; position: absolute; left: 6px; top: 12px; bottom: 12px;
+  width: 2px; background: linear-gradient(to bottom, var(--accent), var(--blue), var(--purple)); opacity: .25; border-radius: 1px;
+}
+.tl-item { position: relative; margin-bottom: 26px; }
+.tl-dot {
+  position: absolute; left: -20px; top: 6px; width: 14px; height: 14px;
+  border-radius: 50%; border: 2px solid var(--bg);
+}
+.tl-now  { background: var(--accent); box-shadow: 0 0 12px rgba(232,96,42,.5); }
+.tl-mile { background: var(--yellow); box-shadow: 0 0 10px rgba(240,180,41,.4); }
+.tl-up   { background: var(--s3); border-color: var(--border2) !important; }
+.tl-done { background: var(--green); }
+.tl-date { font-size: var(--text-xs); font-weight: 600; color: var(--text3); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.tl-title { font-size: var(--text-base); font-weight: 700; color: var(--text); margin-bottom: 6px; letter-spacing: -.2px; }
+.tl-body { font-size: var(--text-sm); color: var(--text2); line-height: 1.65; }
+
+/* ── LEARNING PATH CARDS ────────────────────────────── */
+.path-card { background: var(--s1); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.path-hdr { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.path-title { font-size: var(--text-md); font-weight: 700; letter-spacing: -.2px; }
+.path-sub { font-size: var(--text-xs); color: var(--text3); margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+.path-body { padding: 18px 20px; }
+.ps { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(30,37,53,.5); font-size: 12px; }
+.ps:last-of-type { border-bottom: none; }
+.ps-lbl { color: var(--text2); }
+.ps-val { font-weight: 600; color: var(--text); }
+.steps { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.step { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--text2); }
+.step-n {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--s3);
+  border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--text3); flex-shrink: 0; margin-top: 1px;
+}
+.people-note {
+  margin-top: 12px; padding: 9px 12px; background: var(--s2);
+  border-radius: 6px; font-size: 11px; color: var(--text3); line-height: 1.6;
+}
+.people-note strong { color: var(--text2); }
+
+/* ── HOW-TO PAGE ───────────────────────────────────────── */
+.help-layout { display:flex; flex-direction:column; gap:18px; }
+.help-hero {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:18px;
+  padding:18px 18px 16px;
+}
+.help-hero-main { display:flex; gap:12px; align-items:flex-start; }
+.help-hero-icon {
+  width:30px; height:30px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--accent-muted); color:var(--accent); font-size:16px;
+}
+.help-hero-text-title { font-size:var(--text-lg); font-weight:700; letter-spacing:-.2px; margin-bottom:4px; }
+.help-hero-text-body { font-size:var(--text-sm); color:var(--text2); line-height:1.6; }
+.help-hero-pill {
+  font-size:var(--text-xs); color:var(--text3);
+  padding:4px 10px; border-radius:999px; border:1px solid var(--border);
+  background:var(--s2);
+}
+.help-grid { display:grid; grid-template-columns:2.1fr 1.4fr; gap:16px; }
+.help-card { background:var(--s1); border:1px solid var(--border); border-radius:var(--radius-lg); padding:18px 18px 16px; box-shadow:var(--shadow); }
+.help-card-title { font-size:var(--text-sm); font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text3); margin-bottom:10px; }
+.help-list { list-style:none; display:flex; flex-direction:column; gap:10px; font-size:var(--text-sm); color:var(--text2); line-height:1.65; }
+.help-list li strong { color:var(--text); }
+.help-steps { display:flex; flex-direction:column; gap:10px; }
+.help-step-row { display:flex; align-items:flex-start; gap:10px; font-size:var(--text-sm); color:var(--text2); }
+.help-step-num {
+  width:20px; height:20px; border-radius:999px; background:var(--s3);
+  border:1px solid var(--border2); display:flex; align-items:center; justify-content:center;
+  font-size:10px; font-weight:700; color:var(--text3); flex-shrink:0; margin-top:1px;
+}
+.help-keyfacts { display:flex; flex-direction:column; gap:6px; font-size:var(--text-sm); color:var(--text2); }
+.help-keyfacts strong { color:var(--text); }
+.help-warning { margin-bottom:14px; }
+
+@media (max-width: 960px) {
+  .help-grid { grid-template-columns:1fr; }
+  .help-hero { flex-direction:column; align-items:flex-start; }
+}
+
+/* ── COPY BOX ───────────────────────────────────────── */
+.copybox {
+  background: var(--s2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 22px; font-size: var(--text-base); line-height: 1.85; color: var(--text2); position: relative;
+}
+.copy-btn-abs {
+  position: absolute; top: 14px; right: 14px; background: var(--s3);
+  border: 1px solid var(--border2); border-radius: var(--radius-sm); padding: 6px 12px;
+  font-size: var(--text-xs); font-weight: 600; color: var(--text2); transition: color .15s, border-color .15s;
+}
+.copy-btn-abs:hover { color: var(--text); border-color: var(--border); }
+.copy-btn-abs:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── INLINE CODE VIEWER FOR Code.gs ───────────────────── */
+.code-shell {
+  margin-top: 14px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 100%;
+}
+.code-shell-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--s1);
+}
+.code-shell-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text3);
+}
+.code-shell-header-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+}
+.code-shell-actions {
+  display: flex;
+  gap: 6px;
+}
+.code-shell-btn {
+  border-radius: 4px;
+  border: 1px solid var(--border2);
+  background: var(--s2);
+  color: var(--text2);
+  font-size: 11px;
+  padding: 3px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.code-shell-btn:hover {
+  color: var(--text);
+  border-color: var(--border);
+}
+.code-shell-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .25s ease-out;
+}
+.code-shell-body.open {
+  max-height: 420px;
+  overflow-y: auto;
+}
+.code-shell-pre {
+  margin: 0;
+  padding: 10px 12px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text2);
+}
+
+/* ── FILTER BAR ─────────────────────────────────────── */
+.filter-bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.filter-bar .search-inp {
+  background: var(--s2); border: 1px solid var(--border); border-radius: 7px;
+  color: var(--text); padding: 6px 11px; font-size: 13px; outline: none; width: 220px;
+  transition: border-color .15s;
+}
+.filter-bar .search-inp:focus { border-color: var(--accent); }
+.filter-sep { width: 1px; height: 24px; background: var(--border); }
+
+.dl-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+
+/* Quick filter chips (roster) */
+.quick-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.quick-filters .chip {
+  padding: 6px 12px; font-size: var(--text-xs); font-weight: 600; border-radius: 20px;
+  background: var(--s2); border: 1px solid var(--border); color: var(--text2);
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.quick-filters .chip:hover { border-color: var(--border2); color: var(--text); }
+.quick-filters .chip.active { background: var(--accent-muted); border-color: rgba(232,96,42,.35); color: var(--accent); }
+.chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#themeToggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Roster table: sticky # and Name columns */
+#roster-table thead th:nth-child(1) { position: sticky; left: 0; z-index: 2; background: var(--s2); }
+#roster-table thead th:nth-child(2) { position: sticky; left: 36px; z-index: 2; background: var(--s2); box-shadow: 2px 0 4px rgba(0,0,0,.2); }
+#roster-table tbody td:nth-child(1) { position: sticky; left: 0; z-index: 1; background: var(--s1); }
+#roster-table tbody td:nth-child(2) { position: sticky; left: 36px; z-index: 1; background: var(--s1); box-shadow: 2px 0 4px rgba(0,0,0,.2); }
+tbody tr:hover td:nth-child(1),
+tbody tr:hover td:nth-child(2) { background: rgba(255,255,255,.04); }
+.row-saved td { transition: background .3s; }
+.row-saved td:nth-child(1),
+.row-saved td:nth-child(2) { background: rgba(34,197,94,.08); }
+
+/* ── ROSTER BOTTOM STICKY HORIZONTAL SCROLL ──────────── */
+.roster-table-scroll { position: relative; }
+.tbl-scroll-strip {
+  position: sticky; bottom: 0; left: 0; right: 0; z-index: 10;
+  overflow-x: auto; overflow-y: hidden;
+  height: 14px; margin-top: 4px; border-radius: 4px;
+  background: var(--s2); border: 1px solid var(--border);
+  box-shadow: 0 -2px 8px rgba(0,0,0,.2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) var(--s3);
+}
+.tbl-scroll-strip::-webkit-scrollbar { height: 10px; }
+.tbl-scroll-strip::-webkit-scrollbar-track { background: var(--s3); border-radius: 5px; }
+.tbl-scroll-strip::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 5px; }
+.tbl-scroll-strip::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+.tbl-scroll-inner { height: 1px; pointer-events: none; }
+/* Hide the table’s own horizontal scrollbar; the sticky strip is the only one */
+#roster-tbl-wrap { overflow-x: auto; padding-bottom: 2px; }
+#roster-tbl-wrap::-webkit-scrollbar { height: 0 !important; display: none !important; }
+#roster-tbl-wrap::-webkit-scrollbar:horizontal { height: 0 !important; display: none !important; }
+
+/* ── MISC ───────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+.sp { height: 18px; }
+.sp-lg { height: 28px; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.dim { color: var(--text3); }
+.muted { color: var(--text2); }
+.fw7 { font-weight: 700; }
+.fw8 { font-weight: 800; }
+
+@media (max-width: 960px) {
+  .g5, .g4 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: 1fr 1fr; }
+  .g2 { grid-template-columns: 1fr; }
+  .page { padding: 16px; }
+  .kpi-hero-val { font-size: 32px; }
+  .kpi-hero-grid { grid-template-columns: 1fr; justify-items: start; }
+  .ring { width: 180px; height: 180px; }
+  .ring-inner { width: 136px; height: 136px; }
+  .dash-metrics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .g4 { grid-template-columns: 1fr; }
+  .topbar { padding: 0 16px; }
+  .nav { padding: 0 16px; }
+  .logo-sub { display: none; }
+  .dash-metrics { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════ SETUP OVERLAY -->
+<div class="setup-overlay" id="setupOverlay">
+  <div class="setup-box">
+    <div class="logo-mark" style="margin-bottom:18px;width:40px;height:40px;font-size:16px">DZ</div>
+    <div class="setup-title">Connect Google Sheets</div>
+    <div class="setup-sub">This tracker syncs to a shared Google Sheet so the whole team sees live updates. One-time setup — takes 3 minutes.</div>
+    <div class="setup-step">
+      <div class="setup-n">1</div>
+      <div class="setup-step-body">Create a new <strong>Google Sheet</strong> and note the ID from the URL:<br><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent)">docs.google.com/spreadsheets/d/<u>THIS-PART</u>/edit</span></div>
+    </div>
+    <div class="setup-step">
+      <div class="setup-n">2</div>
+      <div class="setup-step-body">
+        Open <strong>Extensions → Apps Script</strong>. Click <strong>Copy script</strong> below to copy the entire <strong>Code.gs</strong> content, paste it into the editor, ensure <code style="background:var(--s3);padding:1px 5px;border-radius:3px">SHEET_ID</code> matches your Sheet (or replace if needed), then click <strong>Save</strong>.
+
+        <div class="code-shell">
+          <div class="code-shell-header">
+            <div class="code-shell-header-left">
+              <div class="code-shell-header-dot"></div>
+              <span class="mono">Code.gs · Google Apps Script</span>
+            </div>
+            <div class="code-shell-actions">
+              <button class="code-shell-btn" type="button" onclick="copyScriptCode(this)">📋 Copy script</button>
+              <button class="code-shell-btn" type="button" onclick="toggleScriptCode(this)">▾ Show code</button>
+            </div>
+          </div>
+          <div class="code-shell-body" id="codeShellBody">
+            <pre class="code-shell-pre" id="appsScriptCode">// ============================================================
+// DATAZYMES CERTIFICATION TRACKER — Google Apps Script
+// Deploy as: Web App → Execute as: Me → Who has access: Anyone
+// ============================================================
+
+const SHEET_NAME = 'Roster';
+const SHEET_ID   = '1WBujlWHLmXI-ZElriNbF9wtxCxCR-aciQ9fPwyzJxl0'; // ← paste Sheet ID from URL
+
+function doGet(e) {
+  return handleRequest(e);
+}
+
+function doPost(e) {
+  return handleRequest(e);
+}
+
+function handleRequest(e) {
+  const headers = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Methods': 'GET, POST',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Content-Type': 'application/json'
+  };
+
+  try {
+    const params = e.parameter || {};
+    const action = params.action || (e.postData ? JSON.parse(e.postData.contents).action : null);
+
+    let result;
+    if (action === 'read') {
+      result = readAll();
+    } else if (action === 'write') {
+      const payload = JSON.parse(e.postData.contents);
+      result = writeRow(payload.name, payload.data);
+    } else if (action === 'writeAll') {
+      const payload = JSON.parse(e.postData.contents);
+      result = writeAll(payload.roster);
+    } else {
+      result = { error: 'Unknown action' };
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify(result))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getSheet() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(['name','title','dept','clients','dbSkill','track','wave','status','examDate','notes','lastUpdated']);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function readAll() {
+  const sheet = getSheet();
+  const data  = sheet.getDataRange().getValues();
+  if (data.length < 2) return { roster: [] };
+  const headers = data[0];
+  const roster  = data.slice(1).map(row => {
+    const obj = {};
+    headers.forEach((h, i) => obj[h] = row[i] || '');
+    return obj;
+  });
+  return { roster };
+}
+
+function writeRow(name, data) {
+  const sheet   = getSheet();
+  const values  = sheet.getDataRange().getValues();
+  const headers = values[0];
+  const rowIdx  = values.findIndex((r, i) => i > 0 && r[0] === name);
+
+  const newRow  = headers.map(h => h === 'lastUpdated' ? new Date().toISOString() : (data[h] !== undefined ? data[h] : ''));
+
+  if (rowIdx > 0) {
+    sheet.getRange(rowIdx + 1, 1, 1, newRow.length).setValues([newRow]);
+  } else {
+    sheet.appendRow(newRow);
+  }
+  return { success: true, name };
+}
+
+function writeAll(roster) {
+  const sheet = getSheet();
+  const headers = ['name','title','dept','clients','dbSkill','track','wave','status','examDate','notes','lastUpdated'];
+  const now = new Date().toISOString();
+
+  // Clear existing data rows
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) sheet.getRange(2, 1, lastRow - 1, headers.length).clearContent();
+
+  // Write all rows
+  const rows = roster.map(p => headers.map(h => h === 'lastUpdated' ? now : (p[h] || '')));
+  if (rows.length > 0) {
+    sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+  }
+  return { success: true, count: roster.length };
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="setup-step">
+      <div class="setup-n">3</div>
+      <div class="setup-step-body">Click <strong>Deploy → New deployment → Web App</strong>. Set Execute as: <em>Me</em>, Access: <em>Anyone</em>. Copy the Web App URL.</div>
+    </div>
+    <div class="setup-field">
+      <label>Paste your Apps Script Web App URL here</label>
+      <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/…/exec" />
+    </div>
+    <div class="setup-btns">
+      <button class="btn setup-skip" onclick="skipSetup()">Use locally (no sync)</button>
+      <button class="btn btn-accent" onclick="confirmSetup()">Connect &amp; Sync</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ HEADER -->
+<header class="topbar">
+  <div class="logo">
+    <div class="logo-mark">DZ</div>
+    <div>
+      <span class="logo-text">Datazymes</span>
+      <span class="logo-sep">/</span>
+      <span class="logo-sub">Databricks Select Partner Program</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="btn btn-ghost btn-sm btn-icon" id="themeToggle" onclick="toggleTheme()" title="Toggle light/dark mode" aria-label="Toggle light or dark theme">
+      <span id="themeIcon">☀️</span> <span id="themeLabel">Light</span>
+    </button>
+    <div class="sync-badge" id="syncBadge">
+      <div class="sync-dot" id="syncDot"></div>
+      <span id="syncLabel">Local mode</span>
+    </div>
+    <button class="btn btn-ghost btn-sm btn-icon" onclick="syncNow()" title="Force sync">↻ Sync</button>
+    <span class="target-chip">🎯 60 pts → Jul 2026</span>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════ NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPage('help',this)">How to use</button>
+  <button class="nav-btn" onclick="showPage('dashboard',this)">Dashboard</button>
+  <button class="nav-btn" onclick="showPage('roster',this)">Full Roster</button>
+  <button class="nav-btn" onclick="showPage('timeline',this)">Timeline</button>
+  <button class="nav-btn" onclick="showPage('paths',this)">Learning Paths</button>
+  <button class="nav-btn" onclick="showPage('kickoff',this)">Kickoff Email</button>
+  <button class="nav-btn" onclick="showPage('snowflake',this)">Snowflake</button>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ DASHBOARD -->
+<div id="page-dashboard" class="page">
+
+  <div class="alert a-orange" style="margin-bottom:20px">
+    <span>🚨</span>
+    <div><strong>Program Active — March 11, 2026</strong> — Mid-year assessment July 2026. Stats update live from the Roster tab.</div>
+  </div>
+
+  <!-- Hero: Points to Select Partner -->
+  <div class="kpi-hero" style="margin-bottom:22px" id="d-hero">
+    <div class="kpi-hero-grid">
+      <div>
+        <div class="ring" id="d-ring">
+          <div class="ring-inner">
+            <div class="ring-kpi" style="color:var(--accent)"><span id="d-pts-hero">0</span></div>
+            <div class="ring-sub" id="d-pts-sub">of 60 target · 0% to goal</div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-hero-right">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <div class="kpi-hero-label" style="font-size:var(--text-sm);font-weight:700;color:var(--text)">Points to Select Partner</div>
+          <div style="font-size:var(--text-xs);color:var(--text3)">Target: 60 pts · Jul 2026</div>
+        </div>
+        <div class="stacked" aria-label="Points composition (stacked)">
+          <div class="seg assoc" id="d-seg-assoc" style="width:0%"></div>
+          <div class="seg prof" id="d-seg-prof" style="width:0%"></div>
+          <div class="seg badge" id="d-seg-badge" style="width:0%"></div>
+          <div class="seg other" id="d-seg-other" style="width:0%"></div>
+        </div>
+        <div class="legend" aria-label="Legend">
+          <span class="lg"><span class="dot assoc"></span>Associate</span>
+          <span class="lg"><span class="dot prof"></span>Professional</span>
+          <span class="lg"><span class="dot badge"></span>Sales badges</span>
+          <span class="lg"><span class="dot other"></span>Customer/Deals</span>
+        </div>
+        <div class="kpi-hero-sub" style="margin-top:0;color:var(--text2)">Composition reflects points earned so far (caps applied). Use the breakdown below for details.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secondary KPIs -->
+  <div class="slabel">Live metrics</div>
+  <div class="dash-metrics" style="margin-bottom:24px">
+    <div class="metric-card">
+      <div class="metric-top">
+        <div class="metric-val" style="color:var(--green)" id="d-done">0</div>
+        <div class="metric-ico" style="color:var(--green)">✓</div>
+      </div>
+      <div class="metric-lbl">Certs Completed</div>
+      <div class="pbar"><div class="pbar-fill" style="background:var(--green)" id="d-done-bar"></div></div>
+      <div class="metric-sub">of ~40 needed</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-top">
+        <div class="metric-val" style="color:var(--blue)" id="d-prog">0</div>
+        <div class="metric-ico" style="color:var(--blue)">⏳</div>
+      </div>
+      <div class="metric-lbl">In Progress</div>
+      <div class="pbar"><div class="pbar-fill" style="background:var(--blue)" id="d-prog-bar"></div></div>
+      <div class="metric-sub">active learners</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-top">
+        <div class="metric-val" style="color:var(--yellow)" id="d-booked">0</div>
+        <div class="metric-ico" style="color:var(--yellow)">📅</div>
+      </div>
+      <div class="metric-lbl">Exams Booked</div>
+      <div class="pbar"><div class="pbar-fill" style="background:var(--yellow)" id="d-booked-bar"></div></div>
+      <div class="metric-sub">scheduled and ready</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-top">
+        <div class="metric-val" style="color:var(--purple)" id="d-unas">0</div>
+        <div class="metric-ico" style="color:var(--purple)">👥</div>
+      </div>
+      <div class="metric-lbl">Unassigned</div>
+      <div class="pbar"><div class="pbar-fill" style="background:var(--purple)" id="d-unas-bar"></div></div>
+      <div class="metric-sub">need assignment</div>
+    </div>
+  </div>
+
+  <!-- Points breakdown + Distribution -->
+  <div class="g2" style="margin-bottom:24px">
+    <div class="card">
+      <div class="slabel" style="margin-bottom:16px">Points breakdown</div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <span style="font-size:var(--text-base);font-weight:500">Associate Certifications</span>
+            <span style="font-size:var(--text-base);font-weight:700;color:var(--accent)"><span id="d-assoc-pts">0</span><span style="font-size:var(--text-xs);font-weight:500;color:var(--text3)"> / 15 pts</span></span>
+          </div>
+          <div class="pbar" style="height:6px"><div class="pbar-fill" style="background:var(--accent)" id="d-assoc-bar"></div></div>
+          <div style="font-size:var(--text-xs);color:var(--text3);margin-top:5px"><span id="d-assoc-n">0</span> of <span id="d-assoc-total">0</span> completed · 0.5 pts each · cap 15</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <span style="font-size:var(--text-base);font-weight:500">Professional Certifications</span>
+            <span style="font-size:var(--text-base);font-weight:700;color:var(--blue)"><span id="d-prof-pts">0</span><span style="font-size:var(--text-xs);font-weight:500;color:var(--text3)"> / 20 pts</span></span>
+          </div>
+          <div class="pbar" style="height:6px"><div class="pbar-fill" style="background:var(--blue)" id="d-prof-bar"></div></div>
+          <div style="font-size:var(--text-xs);color:var(--text3);margin-top:5px"><span id="d-prof-n">0</span> of <span id="d-prof-total">0</span> completed · 2 pts each · cap 20</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <span style="font-size:var(--text-base);font-weight:500">Sales Badges (Leadership)</span>
+            <span style="font-size:var(--text-base);font-weight:700;color:var(--yellow)"><span id="d-badge-pts">0</span><span style="font-size:var(--text-xs);font-weight:500;color:var(--text3)"> / 15 pts</span></span>
+          </div>
+          <div class="pbar" style="height:6px"><div class="pbar-fill" style="background:var(--yellow)" id="d-badge-bar"></div></div>
+          <div style="font-size:var(--text-xs);color:var(--text3);margin-top:5px"><span id="d-badge-n">0</span> of <span id="d-badge-total">0</span> leaders completed · 1.5 pts each · cap 15</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+            <span style="font-size:var(--text-base);font-weight:500">Customer Satisfaction + Deals</span>
+            <span style="font-size:var(--text-base);font-weight:700;color:var(--green)">0<span style="font-size:var(--text-xs);font-weight:500;color:var(--text3)"> / 15 pts</span></span>
+          </div>
+          <div class="pbar" style="height:6px"><div class="pbar-fill" style="background:var(--green);width:0"></div></div>
+          <div style="font-size:var(--text-xs);color:var(--text3);margin-top:5px">Owned by Adarsh + Sarath — tracked separately</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="slabel" style="margin-bottom:12px">Status distribution</div>
+      <div id="d-status-dist" style="display:flex;flex-direction:column;gap:10px"></div>
+      <div class="divider"></div>
+      <div class="slabel" style="margin-bottom:10px">Track allocation</div>
+      <div id="d-track-dist" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="divider"></div>
+      <div class="slabel" style="margin-bottom:10px">Wave progress</div>
+      <div id="d-wave-dist" style="display:flex;flex-direction:column;gap:8px"></div>
+    </div>
+  </div>
+
+  <!-- Attention needed (optional strip) -->
+  <div id="d-attention" class="alert a-yellow" style="margin-bottom:20px;display:none">
+    <span>⚠️</span>
+    <div id="d-attention-text"></div>
+  </div>
+
+  <div class="slabel">Program health</div>
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="alert a-orange" style="margin:0"><span>⚡</span><div><strong>Capacity Risk</strong> — First-wave nominees at 100% client allocation. Managers must formally block 4–5 hrs/week — do not assume people will self-manage this.</div></div>
+      <div class="alert a-yellow" style="margin:0"><span>⏱</span><div><strong>Retake Buffer</strong> — 14-day mandatory wait after a failed attempt. All exams must be booked by Jun 15 to allow one retake window before the July assessment.</div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="alert a-blue" style="margin:0"><span>📧</span><div><strong>Voucher Eligibility</strong> — Partner vouchers sent to @datazymes.com only. Confirm all Partner Academy accounts use company email at kickoff — flag to Anusuya.</div></div>
+      <div class="alert a-green" style="margin:0"><span>🎯</span><div><strong>April Festival</strong> — Databricks quarterly festival (Apr 2026) offers discounted or free vouchers. Time first-wave exam booking to coincide — potential significant savings.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ ROSTER -->
+<div id="page-roster" class="page">
+  <div class="alert a-blue" style="margin-bottom:20px">
+    <span>ℹ️</span>
+    <div>Complete DZ roster — <strong id="roster-total">76 people</strong>. Assigned first, unassigned at bottom. <strong>Changes auto-save</strong> shortly after you edit (or click Save to save immediately). Dashboard updates when synced.</div>
+  </div>
+
+  <div class="quick-filters">
+    <span style="font-size:var(--text-xs);font-weight:600;color:var(--text3);margin-right:4px">Quick filters:</span>
+    <button type="button" class="chip" data-qf="unassigned" onclick="applyQuickFilter('unassigned')">Unassigned</button>
+    <button type="button" class="chip" data-qf="inprogress" onclick="applyQuickFilter('inprogress')">In Progress</button>
+    <button type="button" class="chip" data-qf="booked" onclick="applyQuickFilter('booked')">Exam Booked</button>
+    <button type="button" class="chip" data-qf="completed" onclick="applyQuickFilter('completed')">Completed</button>
+    <button type="button" class="chip" data-qf="failed" onclick="applyQuickFilter('failed')">Failed – Retaking</button>
+    <button type="button" class="chip" data-qf="all" onclick="applyQuickFilter('all')">All</button>
+  </div>
+
+  <div class="dl-bar">
+    <div class="filter-bar">
+      <input class="search-inp" type="text" id="roster-search" placeholder="Search name, client, dept…" oninput="renderRoster()" aria-label="Search roster">
+      <div class="filter-sep"></div>
+      <select class="sel" id="f-track" onchange="clearQuickFilter(); renderRoster()" style="min-width:160px" aria-label="Filter by track">
+        <option value="">All Tracks</option>
+        <option>Data Analyst Assoc</option><option>Data Engineer Assoc</option>
+        <option>Data Engineer Prof</option><option>Gen AI Assoc</option>
+        <option>ML Assoc</option><option>ML Prof</option>
+        <option>Sales Badge</option><option>Unassigned</option>
+      </select>
+      <select class="sel" id="f-wave" onchange="clearQuickFilter(); renderRoster()" aria-label="Filter by wave">
+        <option value="">All Waves</option>
+        <option>Professional</option><option>Wave 1</option>
+        <option>Wave 2</option><option>Leadership</option><option>TBD</option>
+      </select>
+      <select class="sel" id="f-status" onchange="clearQuickFilter(); renderRoster()" aria-label="Filter by status">
+        <option value="">All Statuses</option>
+        <option>Yet to Start</option><option>In Progress</option>
+        <option>Mock Exam Done</option><option>Exam Booked</option>
+        <option>Completed</option><option>Failed - Retaking</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-accent btn-icon btn-sm" onclick="saveAllNow()" aria-label="Save all changes to Sheets" title="Push full roster to Google Sheets">💾 Save all</button>
+      <button class="btn btn-ghost btn-icon btn-sm" onclick="downloadCSV()" aria-label="Export roster as CSV">⬇ Export CSV</button>
+    </div>
+  </div>
+
+  <div class="roster-table-scroll card" style="padding:0">
+    <div class="tbl-wrap" id="roster-tbl-wrap">
+      <table id="roster-table">
+        <thead><tr>
+          <th style="width:36px">#</th>
+          <th>Name</th><th>Title</th><th>Client(s)</th>
+          <th>DB Skill</th><th style="min-width:160px">Cert Track</th>
+          <th style="min-width:110px">Wave</th><th style="min-width:155px">Status</th>
+          <th style="min-width:130px">Exam Date</th><th style="min-width:170px">Notes</th>
+        </tr></thead>
+        <tbody id="roster-body"></tbody>
+      </table>
+    </div>
+    <div class="tbl-scroll-strip" id="roster-scroll-strip" title="Scroll horizontally">
+      <div class="tbl-scroll-inner" id="roster-scroll-inner"></div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:var(--text3);margin-top:8px" id="roster-count"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ TIMELINE -->
+<div id="page-timeline" class="page">
+  <div class="g2">
+    <div>
+      <div class="slabel">Program Timeline — March 11 → July 2026</div>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-dot tl-now"></div><div class="tl-date">Week 1 · Mar 11–16</div><div class="tl-title">🚀 Program Launch</div><div class="tl-body">Adarsh / Anu / Vasu finalise 10–15 nominee names today. Sarath sends mandatory kickoff email Monday Mar 16. All nominees register on Partner Academy with @datazymes.com email this week. Tracks in scope: Data Analyst Associate, Data Engineer Associate, Data Engineer Professional, Gen AI Associate, ML Associate, ML Professional, and Sales Badges for leadership.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-now"></div><div class="tl-date">Mar 11–21</div><div class="tl-title">🏅 Sales Badge Sprint</div><div class="tl-body">All 10 leadership team members complete GTM Sales badges. Approximately 4 hrs total across 4 free courses. Deadline: March 21. Quick 15-point win to bank early.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-now"></div><div class="tl-date">Mar 11 – Apr 18 · Wave 1</div><div class="tl-title">📖 First wave training begins</div><div class="tl-body">First batch of assigned people: Data Analyst Associate (12 hrs, 4 wks) and Data Engineer Associate (32 hrs, 6–8 wks). Managers block 4–5 hrs/week. Professional candidates start in parallel.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-mile"></div><div class="tl-date">⭐ ~April 10–30</div><div class="tl-title">🎯 Databricks April Learning Festival</div><div class="tl-body">Quarterly festival — discounted or free vouchers for completing self-paced content. Time Wave 1 exam booking here for potential savings. Monitor partner-academy.databricks.com for registration dates.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-up"></div><div class="tl-date">Apr 18 – May 2</div><div class="tl-title">📝 First wave mock exams + exam booking</div><div class="tl-body">Sarath runs mandatory internal mock exam. Anyone not passing mock does not book real exam yet. Request partner vouchers via Help Center (24–48 hr). Book first-wave exams for May window.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-up"></div><div class="tl-date">Apr 1 – May 16 · Wave 2</div><div class="tl-title">📖 Second wave training begins</div><div class="tl-body">Second batch of assigned people — Data Analyst Associate (12 hrs, 2 courses) and Data Engineer Associate where applicable. Complete training by May 16 to allow mock + booking cycle.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-up"></div><div class="tl-date">May 2–16</div><div class="tl-title">✅ First wave exams</div><div class="tl-body">First batch of associates sit exams. Results reported to Anusuya within 48 hrs of completion. Retakes (14-day wait) must complete by May 30.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-up"></div><div class="tl-date">May 16–30</div><div class="tl-title">🔬 Professional Track Intensive</div><div class="tl-body">Named Professional candidates complete Advanced DE course. Prerequisite check: Associate cert or 6+ months hands-on. Book Professional exams for early June.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-up"></div><div class="tl-date">May 30 – Jun 15</div><div class="tl-title">✅ Second wave + Professional exams</div><div class="tl-body"><strong>Hard deadline: all exams booked by Jun 15</strong> to preserve a 14-day retake window before the July assessment. No exceptions.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-mile"></div><div class="tl-date">⭐ Jun 15–30</div><div class="tl-title">🛡 Retake Window + Verification</div><div class="tl-body">Buffer for any failed first attempts. Adarsh + Sarath compile final cert count, verify all badges are active at credentials.databricks.com, and submit to Databricks Partner Portal.</div></div>
+        <div class="tl-item"><div class="tl-dot tl-mile"></div><div class="tl-date">⭐ July 2026</div><div class="tl-title">🏆 Mid-Year Assessment → Select Partner</div><div class="tl-body">Target: 60 points confirmed → Select Partner status. Unlocks dedicated Databricks manager, joint GTM strategy, and Life Sciences co-sell opportunities.</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px;letter-spacing:-.2px">Budget Estimate</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:12px;line-height:1.5">Budgeted at full list price for approval. Partner discounts are possible but not guaranteed — confirm with Databricks account team before booking.</div>
+        <div class="ps"><span class="ps-lbl">Exam list price</span><span class="ps-val">$200 per attempt</span></div>
+        <div class="ps"><span class="ps-lbl">30 Associate exams*</span><span class="ps-val">$6,000</span></div>
+        <div class="ps"><span class="ps-lbl">10 Professional exams*</span><span class="ps-val">$2,000</span></div>
+        <div class="ps"><span class="ps-lbl">20% retake buffer*</span><span class="ps-val">$1,600</span></div>
+        <div class="ps" style="border:none;padding-top:10px;border-top:1px solid var(--border)"><span style="font-weight:700">Total (approval budget)*</span><span style="font-size:15px;font-weight:800;color:var(--accent)">$9,600</span></div>
+        <div style="margin-top:8px;font-size:11px;color:var(--text3);line-height:1.5">* Based on initial proposed headcount, not the current roster in this application. Use the Dashboard points breakdown for live counts.</div>
+        <div style="margin-top:12px;padding:9px 12px;background:var(--s2);border-radius:6px;font-size:11px;color:var(--text3);line-height:1.6">
+          <strong style="color:var(--text2)">Potential savings (not guaranteed):</strong> Partner vouchers at 50% off → $100/attempt. If fully applied: ~$4,800. Also monitor April 2026 Learning Festival for additional discounts.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ LEARNING PATHS -->
+<div id="page-paths" class="page">
+  <div class="alert a-blue" style="margin-bottom:14px">
+    <span>ℹ️</span>
+    <span>All certifications use <strong>Databricks Partner Academy</strong> (<a href="https://partner-academy.databricks.com/learn" target="_blank" rel="noopener">partner-academy.databricks.com/learn</a>). Register with @datazymes.com, then search for the certification names below (Data Analyst Associate, Data Engineer Associate / Professional, Machine Learning Associate / Professional, Generative AI Engineer Associate, Sales). Public certification pages are linked for each card; exact course IDs may change, so always confirm inside the Academy. Request partner vouchers via the <a href="https://help.databricks.com/s/contact-us?ReqType=training" target="_blank" rel="noopener">Databricks Help Center</a> (24–48 hr turnaround). All certifications are typically valid for 2 years.</span>
+  </div>
+  <div class="alert a-yellow" style="margin-bottom:20px">
+    <span>📋</span>
+    <span><strong>Names below are from confirmed email discussion — not the complete final list.</strong> Full roster with all 76 DZ people is managed in the Roster tab. Assign additional people there; this page shows confirmed assignments only.</span>
+  </div>
+
+  <div class="g2" style="margin-bottom:16px">
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(232,96,42,.04)">
+        <div><div class="path-title">📊 Data Analyst Associate</div><div class="path-sub">SQL · Genie · Databricks SQL · Dashboards</div></div>
+        <span class="badge b-orange">0.5 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">12 hrs · 2 courses</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">45 questions · 90 min · 70–75%</span></div>
+        <div class="ps"><span class="ps-lbl">Best for</span><span class="ps-val">Analysts, non-engineering profiles</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Review the exam guide on the official page: <a href="https://www.databricks.com/learn/certification/data-analyst-associate" target="_blank" rel="noopener">Databricks Certified Data Analyst Associate</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>Log into <strong>Partner Academy</strong> and search for “Data Analyst Associate” learning path and courses.</div></div>
+          <div class="step"><div class="step-n">3</div><div>Complete the recommended courses and practice exams (mock, internal where available).</div></div>
+          <div class="step"><div class="step-n">4</div><div>Request a partner voucher via Help Center · 24–48 hr wait · then schedule via Kryterion (online proctored).</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Analysts and non-engineering profiles; see roster track “Data Analyst Assoc”.</div>
+      </div>
+    </div>
+
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(59,143,232,.04)">
+        <div><div class="path-title">⚙️ Data Engineer Associate</div><div class="path-sub">ETL · Spark SQL · PySpark · Delta Lake · DLT</div></div>
+        <span class="badge b-blue">0.5 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">32 hrs · 3 courses</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">45 questions · 90 min · 70–75%</span></div>
+        <div class="ps"><span class="ps-lbl">Recommended exp</span><span class="ps-val">6+ months Databricks</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Review the exam guide: <a href="https://www.databricks.com/learn/certification/data-engineer-associate" target="_blank" rel="noopener">Databricks Certified Data Engineer Associate</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>In Partner Academy, search for “Data Engineering with Databricks” and “Advanced Data Engineering with Databricks” and add them to your plan.</div></div>
+          <div class="step"><div class="step-n">3</div><div>Complete the full learning path and internal mocks where applicable.</div></div>
+          <div class="step"><div class="step-n">4</div><div>Request voucher · schedule via Kryterion.</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Data engineers with 6+ months Databricks; see roster track “Data Engineer Assoc”.</div>
+      </div>
+    </div>
+
+    <div class="path-card" style="border-color:rgba(232,96,42,.3)">
+      <div class="path-hdr" style="background:rgba(232,96,42,.06);border-bottom-color:rgba(232,96,42,.2)">
+        <div><div class="path-title">🔥 Data Engineer Professional</div><div class="path-sub">Delta Lake · Unity Catalog · Streaming · CI/CD · Asset Bundles</div></div>
+        <span class="badge b-orange">2 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">32+ hrs advanced</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">60 questions · 120 min · aim 80%+</span></div>
+        <div class="ps"><span class="ps-lbl" style="color:var(--accent)">⚠️ Prerequisite</span><span class="ps-val">Associate cert or 1yr+ DE experience</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Ensure you meet prerequisites: completed <strong>Data Engineer Associate</strong> or equivalent hands-on experience.</div></div>
+          <div class="step"><div class="step-n">2</div><div>Review the exam guide: <a href="https://www.databricks.com/learn/certification/data-engineer-professional" target="_blank" rel="noopener">Databricks Certified Data Engineer Professional</a></div></div>
+          <div class="step"><div class="step-n">3</div><div>In Partner Academy, take advanced courses covering Delta Lake internals, CI/CD, streaming, and governance (search for advanced DE paths).</div></div>
+          <div class="step"><div class="step-n">4</div><div>Pass internal mock (Sarath organises) · request voucher · book via Kryterion.</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Named Professional candidates; see roster track “Data Engineer Prof”.</div>
+      </div>
+    </div>
+
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(157,126,240,.04)">
+        <div><div class="path-title">🤖 Gen AI Associate</div><div class="path-sub">Vector Search · AgentBricks · MLflow · GenAI apps</div></div>
+        <span class="badge b-purple">0.5 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">16 hrs · 2 courses</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">45 questions · 90 min · ~70% passing</span></div>
+        <div class="ps"><span class="ps-lbl">Strategic value</span><span class="ps-val">Genie + AgentBricks pipeline</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Review the cert page: <a href="https://www.databricks.com/learn/certification/genai-engineer-associate" target="_blank" rel="noopener">Databricks Certified Generative AI Engineer Associate</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>In Partner Academy, search for “Generative AI Engineer” learning path and complete all modules.</div></div>
+          <div class="step"><div class="step-n">3</div><div>Request voucher and schedule exam via Kryterion.</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Roles with Gen AI on the roadmap; see roster track “Gen AI Assoc”.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second row: ML + Sales Badges -->
+  <div class="g2" style="margin-bottom:16px">
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(157,126,240,.04)">
+        <div><div class="path-title">🧠 Machine Learning Associate</div><div class="path-sub">ML workflows · AutoML · MLflow · Deployment basics</div></div>
+        <span class="badge b-purple">0.5 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">24–32 hrs · 2–3 courses</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">~48 questions · 90 min</span></div>
+        <div class="ps"><span class="ps-lbl">Best for</span><span class="ps-val">ML-focused data scientists and engineers</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Review the exam guide: <a href="https://www.databricks.com/learn/certification/machine-learning-associate" target="_blank" rel="noopener">Databricks Certified Machine Learning Associate</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>In Partner Academy, search for “Machine Learning Associate” learning path and complete the recommended ML courses.</div></div>
+          <div class="step"><div class="step-n">3</div><div>Request voucher · schedule exam via Kryterion.</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Advanced DEs and DS roles where ML is part of the roadmap; see roster track “ML Assoc”.</div>
+      </div>
+    </div>
+
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(157,126,240,.06)">
+        <div><div class="path-title">🧠 Machine Learning Professional</div><div class="path-sub">ML Ops · Production ML · Lakehouse Monitoring</div></div>
+        <span class="badge b-purple">2 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">32+ hrs advanced</span></div>
+        <div class="ps"><span class="ps-lbl">Exam</span><span class="ps-val">~60 questions · 120 min</span></div>
+        <div class="ps"><span class="ps-lbl">Prerequisite</span><span class="ps-val">ML Associate or equivalent experience</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Review the exam guide: <a href="https://www.databricks.com/learn/certification/machine-learning-professional" target="_blank" rel="noopener">Databricks Certified Machine Learning Professional</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>In Partner Academy, complete advanced ML Ops and production ML courses.</div></div>
+          <div class="step"><div class="step-n">3</div><div>Align internal projects (e.g. Genie, agents) to reinforce concepts · then request voucher and schedule.</div></div>
+        </div>
+        <div class="people-note"><strong>Target audience:</strong> Named ML professionals in the roster (track “ML Prof”) and senior DS/DE roles.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2" style="margin-bottom:16px">
+    <div class="path-card">
+      <div class="path-hdr" style="background:rgba(240,180,41,.06)">
+        <div><div class="path-title">🏅 Sales Badges (Leadership)</div><div class="path-sub">GTM · Partner value · Industry positioning</div></div>
+        <span class="badge b-yellow">1.5 pts</span>
+      </div>
+      <div class="path-body">
+        <div class="ps"><span class="ps-lbl">Total hours</span><span class="ps-val">~4 hrs · multiple short courses</span></div>
+        <div class="ps"><span class="ps-lbl">Format</span><span class="ps-val">Online, self-paced partner sales content</span></div>
+        <div class="ps"><span class="ps-lbl">Best for</span><span class="ps-val">Leadership and GTM-facing roles</span></div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>In Partner Academy, search for <strong>Sales / GTM badges</strong> for Databricks partners (Leadership track).</div></div>
+          <div class="step"><div class="step-n">2</div><div>Complete all required modules for the selected badge set (typically 4 short courses).</div></div>
+          <div class="step"><div class="step-n">3</div><div>Ensure badges appear on your Databricks credentials profile so they count towards partner points.</div></div>
+        </div>
+        <div class="people-note"><strong>Mapped to roster track:</strong> “Sales Badge” for leadership team members; see leadership list in the roster.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slabel">Voucher Process</div>
+  <div class="card">
+    <div class="g2" style="gap:24px">
+      <div>
+        <div style="font-size:13px;font-weight:700;margin-bottom:14px;letter-spacing:-.2px">How to Request a Partner Voucher</div>
+        <div class="steps">
+          <div class="step"><div class="step-n">1</div><div>Go to <a href="https://help.databricks.com/s/contact-us?ReqType=training" target="_blank" rel="noopener">Databricks Help Center → Contact us (Training)</a></div></div>
+          <div class="step"><div class="step-n">2</div><div>Submit from your <strong>@datazymes.com</strong> email only — no personal emails</div></div>
+          <div class="step"><div class="step-n">3</div><div>Training Issue category: select <strong>Certifications</strong></div></div>
+          <div class="step"><div class="step-n">4</div><div>Subject: <em>"Partner Certification Voucher Request – [Cert Name]"</em></div></div>
+          <div class="step"><div class="step-n">5</div><div>Message: <em>"I am with Datazymes. I am requesting a partner certification voucher for [Certification Name] from the recent course I took, [Course Name] on [Course Date]."</em> (per <a href="https://kb.databricks.com/training/how-do-i-request-a-certification-voucher" target="_blank" rel="noopener">Databricks KB</a>)</div></div>
+          <div class="step"><div class="step-n">6</div><div>Region: <strong>AMER</strong> · Voucher arrives 24–48 hrs · approximately 90-day expiry</div></div>
+          <div class="step"><div class="step-n">7</div><div>Schedule exam via Kryterion / Webassessor · Badge appears at credentials.databricks.com within 48 hrs of passing</div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="alert a-orange" style="margin:0"><span>📧</span><span><strong>Company email only</strong> — vouchers are not sent to personal accounts</span></div>
+        <div class="alert a-yellow" style="margin:0"><span>⏱</span><span><strong>14-day mandatory wait</strong> between attempts · $200 per retake at full list price</span></div>
+        <div class="alert a-blue" style="margin:0"><span>📅</span><span><strong>2-year certificate validity</strong> — certs earned Jul 2026 valid to Jul 2028</span></div>
+        <div class="alert a-green" style="margin:0"><span>🚫</span><span><strong>No double-counting</strong> — a Professional holder does NOT also count as an Associate for points purposes</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ KICKOFF EMAIL -->
+<div id="page-kickoff" class="page">
+  <div style="max-width:800px">
+    <div class="slabel">Kickoff Email — Sarath to send Monday March 16, 2026</div>
+    <div class="alert a-orange"><span>📌</span><span>Replace <strong>[NOMINEE LIST]</strong> with confirmed names and tracks before sending. Send from sarath.ashokan@datazymes.com. CC: Adarsh, Amith, Anusuya, Vasu, Shrikant.</span></div>
+    <div class="copybox">
+      <button class="copy-btn-abs" onclick="copyEmail(this)">Copy</button>
+      <div id="email-body">
+<strong>To:</strong> [All nominated associates and professionals — confirmed list from Anusuya]<br>
+<strong>CC:</strong> Adarsh Hegde · Amith Mohandas · Anusuya Borkotoky · Vasu Taunk · Shrikant Mani Bhaskar<br>
+<strong>Subject:</strong> MANDATORY — Databricks Certification Program: Your Assignment and Next Steps<br><br>
+
+Team,<br><br>
+
+I want to be direct about why this matters before getting into the detail.<br><br>
+
+<strong>Why this is a priority:</strong><br>
+We are targeting Databricks Select Partner status by July 2026. Select status gives us a dedicated Databricks manager, joint GTM planning, and direct access to co-sell opportunities in Life Sciences — accounts we are already competing for. To get there, we need 60 points at the mid-year assessment in July. Certifications are the fastest and most controllable path to those points. This is a company-level objective and it goes into everyone's goal sheet.<br><br>
+
+<strong>You have been assigned a certification track. This is mandatory.</strong><br>
+[NOMINEE LIST with individual assignments — pull from the program tracker]<br><br>
+
+<strong>What you need to do this week:</strong><br>
+1. Register at partner-academy.databricks.com using your @datazymes.com email only<br>
+2. Enrol in your assigned learning path (link is in the tracker — Anusuya will share access)<br>
+3. Block 4–5 hours per week in your calendar now — your manager will support you in protecting this time<br>
+4. Be prepared to use some weekend hours — this is a 10–12 week sprint<br><br>
+
+<strong>Timeline at a glance:</strong><br>
+We may run in two waves (Wave 1 and Wave 2) or as a single batch — program owners will confirm based on capacity. Wave 1 = first batch of people taking trainings/certifications; Wave 2 = second batch.<br><br>
+— Sales Badges (Leadership): Complete by March 21<br>
+— Wave 1 (first batch): Training complete by April 18, Exams May 2–16<br>
+— Wave 2 (second batch): Training by May 16, Exams May 30–Jun 15<br>
+— Professional candidates: Exams by June 15<br><br>
+
+<strong>Cost:</strong><br>
+Datazymes covers all certification costs. The full exam list price is $200 per attempt — we are in conversation with Databricks on partner pricing and will confirm before you book. Either way, it costs you nothing.<br><br>
+
+I will host a 30-minute walkthrough session on Friday to demo the Academy platform, walk through the learning paths, and answer questions. Calendar invite to follow shortly.<br><br>
+
+Reply to Anusuya by end of Monday to confirm you have received this and acknowledge your assignment.<br><br>
+
+Regards,<br>
+Sarath Ashokan<br>
+Senior Manager — Datazymes
+      </div>
+    </div>
+    <div class="sp"></div>
+    <div class="slabel">Nominee Quick Reference Card</div>
+    <div class="card">
+      <div style="font-size:16px;font-weight:800;margin-bottom:16px;letter-spacing:-.4px">Datazymes Databricks Certification — Quick Reference</div>
+      <div class="g2">
+        <div>
+          <div class="slabel" style="margin-bottom:10px">Your Checklist</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text2)">
+            <div>☐ Register at partner-academy.databricks.com (company email only)</div>
+            <div>☐ Enrol in your assigned learning path</div>
+            <div>☐ Block 4–5 hrs per week in calendar</div>
+            <div>☐ Complete all course modules</div>
+            <div>☐ Pass internal mock exam (Sarath organises)</div>
+            <div>☐ Request partner voucher via Help Center (24–48 hr wait)</div>
+            <div>☐ Book exam via Kryterion (online proctored)</div>
+            <div>☐ Pass exam (aim above 80%)</div>
+            <div>☐ Report result to Anusuya within 48 hrs</div>
+            <div>☐ Claim badge at credentials.databricks.com</div>
+          </div>
+        </div>
+        <div>
+          <div class="slabel" style="margin-bottom:10px">Key Facts</div>
+          <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text2)">
+            <div>📅 Certificate valid for <strong style="color:var(--text)">2 years</strong> from passing date</div>
+            <div>💰 <strong style="color:var(--text)">Company covers all costs</strong> — no expense needed</div>
+            <div>⏱ <strong style="color:var(--text)">14-day mandatory wait</strong> if retake is needed</div>
+            <div>📧 Always use <strong style="color:var(--text)">@datazymes.com</strong> for vouchers</div>
+            <div>🎯 Passing score is <strong style="color:var(--text)">~70–75%</strong> — aim higher</div>
+            <div>🏅 Badge appears within <strong style="color:var(--text)">48 hrs</strong> of passing</div>
+            <div>📞 Questions: Slack Sarath or Anusuya directly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SNOWFLAKE -->
+<div id="page-snowflake" class="page">
+  <div class="card" style="text-align:center;max-width:520px;margin:0 auto">
+    <div style="font-size:48px;margin-bottom:14px">❄️</div>
+    <div style="font-size:20px;font-weight:800;margin-bottom:8px;letter-spacing:-.4px">Snowflake Certification Program</div>
+    <div style="color:var(--text2);font-size:14px;line-height:1.7">
+      Coming soon — this space will host the Snowflake certification tracker once the Databricks program is underway and targets are finalised.
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ HOW TO USE -->
+<div id="page-help" class="page active">
+  <div class="help-layout">
+    <div class="card help-hero">
+      <div class="help-hero-main">
+        <div class="help-hero-icon">?</div>
+        <div>
+          <div class="help-hero-text-title">How to use this tracker</div>
+          <div class="help-hero-text-body">
+            This app gives you one place to see certification progress, update your own status, and understand the path to 60 points for Databricks Select Partner. Start with the cards below: left side for navigation, right side for rules and key facts.
+          </div>
+        </div>
+      </div>
+      <div class="help-hero-pill">Edit only your assignees’ or team members’ rows</div>
+    </div>
+
+    <div class="help-grid">
+      <div class="help-card">
+        <div class="help-card-title">Navigation</div>
+        <ul class="help-list">
+          <li><strong>Dashboard</strong> — Live view of points, completions, in‑progress learners, exams booked, unassigned people, and program health. Numbers update when data is synced from the shared Google Sheet.</li>
+          <li><strong>Full Roster</strong> — Complete list of everyone in scope. Use search and filters (track, wave, status) to find your assignees or team members. Update their rows (Track, Wave, Status, Exam date, Notes) as needed; changes auto‑save to the shared sheet shortly after you edit.</li>
+          <li><strong>Sync</strong> — The badge in the top‑right shows sync state (Synced / Syncing… / Error). Click <strong>↻ Sync</strong> to pull the latest data from Sheets without changing anyone’s information.</li>
+          <li><strong>Timeline</strong> — High‑level milestones and exam windows (Wave 1, Wave 2, Professional). Use this to plan when training and mocks must be complete.</li>
+          <li><strong>Learning Paths</strong> — Cards for each certification track (Data Analyst, DE Associate, DE Professional, GenAI, ML Associate / Professional, Sales Badges) plus voucher instructions.</li>
+          <li><strong>Kickoff Email</strong> — Ready‑to‑send kickoff message and nominee quick reference. Copy, tweak, and send from Sarath with the right CC list.</li>
+          <li><strong>Snowflake</strong> — “Coming soon” placeholder that will eventually mirror the Databricks tracker once Snowflake targets are finalised.</li>
+        </ul>
+      </div>
+
+      <div class="help-card">
+        <div class="help-card-title">Update your progress</div>
+        <div class="help-steps">
+          <div class="help-step-row">
+            <div class="help-step-num">1</div>
+            <div>Open the <strong>Full Roster</strong> tab.</div>
+          </div>
+          <div class="help-step-row">
+            <div class="help-step-num">2</div>
+            <div>Find <strong>your assignee or team member</strong> (use the search box or filters if needed).</div>
+          </div>
+          <div class="help-step-row">
+            <div class="help-step-num">3</div>
+            <div>Update only <strong>their row</strong>: choose the correct <strong>Track</strong>, <strong>Wave</strong>, <strong>Status</strong> (e.g. In Progress, Mock Exam Done, Exam Booked, Completed), and add <strong>Exam date</strong> / <strong>Notes</strong> where relevant. Changes auto‑save.</div>
+          </div>
+          <div class="help-step-row">
+            <div class="help-step-num">4</div>
+            <div>Optionally click <strong>Save all</strong> in the roster toolbar to push everything to Google Sheets immediately (useful after many edits).</div>
+          </div>
+          <div class="help-step-row">
+            <div class="help-step-num">5</div>
+            <div>Update only rows for people you are responsible for (your assignees or team). For others, contact the program owners (e.g. Sarath / Anusuya) to correct data.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card help-warning">
+      <div class="slabel" style="margin-bottom:8px">Ground rules & key facts</div>
+      <div class="help-keyfacts">
+        <div>⚠️ <strong>Update only rows for people you own.</strong> Edit your assignees’ or team members’ data only; changing others’ data can affect reporting and fairness.</div>
+        <div>🧮 <strong>Points are calculated automatically</strong> from the roster (Associate, Professional, Sales Badges) and surfaced on the Dashboard.</div>
+        <div>☁️ <strong>Sheets is the source of truth.</strong> The tracker syncs to a shared Google Sheet; if sync shows an error, flag it to the program owner.</div>
+        <div>📧 <strong>Use @datazymes.com</strong> for all Partner Academy and voucher requests so completions and vouchers are credited correctly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════
+const LOCAL_KEY    = 'dz_cert_v3';
+const SCRIPT_KEY   = 'dz_script_url';
+// When the app is opened from the Apps Script Web App URL, we use same-origin (google.script.run). Otherwise set your Web App exec URL below.
+const SCRIPT_URL   = (function(){
+  try {
+    if (typeof window !== 'undefined' && window.location && window.location.hostname && window.location.hostname.indexOf('script.google.com') !== -1)
+      return window.location.origin + window.location.pathname;
+  } catch(_) {}
+  return 'https://script.google.com/macros/s/AKfycbwaUmXEI0JN5tOm2eLbhJvi6bCtX1NwgMDu3XQEHdLWALhxEgLEXfuvf5i1OaRK3vs/exec';
+})();
+// Set to false for local-only mode: data stays in this browser only.
+let   USE_SHEETS   = true;
+const CORS_PROXY   = '';
+var USE_SCRIPT_RUN = (typeof google !== 'undefined' && google.script && google.script.run);
+
+function scriptFetchUrl(pathOrFull) {
+  var url = pathOrFull.indexOf('http') === 0 ? pathOrFull : SCRIPT_URL + (pathOrFull ? pathOrFull : '');
+  if (!CORS_PROXY) return url;
+  return CORS_PROXY + 'url=' + encodeURIComponent(url);
+}
+
+const TRACKS   = ['Unassigned','Data Analyst Assoc','Data Engineer Assoc','Data Engineer Prof','Gen AI Assoc','ML Assoc','ML Prof','Sales Badge'];
+const WAVES    = ['TBD','Wave 1','Wave 2','Leadership','Professional'];
+const STATUSES = ['Yet to Start','In Progress','Mock Exam Done','Exam Booked','Completed','Failed - Retaking'];
+const PTS      = {'Data Analyst Assoc':.5,'Data Engineer Assoc':.5,'Gen AI Assoc':.5,'ML Assoc':.5,'Data Engineer Prof':2,'ML Prof':2,'Sales Badge':1.5,'Unassigned':0};
+
+const WAVE_ORDER  = {Professional:0,'Wave 1':1,Leadership:2,'Wave 2':3,TBD:4,Unassigned:99};
+const TRACK_ORDER = {'Data Engineer Prof':0,'Data Analyst Assoc':1,'Data Engineer Assoc':2,'Gen AI Assoc':3,'ML Assoc':3,'ML Prof':3,'Sales Badge':4,Unassigned:99};
+
+// ═══════════════════════════════════════════════════════════
+// SEED DATA
+// ═══════════════════════════════════════════════════════════
+const SEED = [
+  // PROFESSIONAL CONFIRMED
+  {name:'Sarath Ashokan',title:'Senior Manager',dept:'Decision Sciences',clients:'AZ, AbbVie',dbSkill:'Moderate',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed)'},
+  {name:'Sai Radha Krishna Borusu',title:'Manager',dept:'Information Management',clients:'Chiesi',dbSkill:'Moderate',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed). 100% allocated'},
+  {name:'Akshay Ashok Karani',title:'Manager',dept:'Decision Sciences',clients:'Ardelyx',dbSkill:'Moderate',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed)'},
+  {name:'Rakshith B H',title:'Assoc Consultant',dept:'Information Management',clients:'AZ, AbbVie',dbSkill:'Moderate',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed)'},
+  {name:'Shashi Prabha',title:'Senior Analyst',dept:'Information Management',clients:'Gilead, Takeda',dbSkill:'Moderate',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed)'},
+  {name:'Srikar Sitaram Yeleswarapu',title:'Manager',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Prof',wave:'Professional',status:'Yet to Start',examDate:'',notes:'Named Professional (confirmed). Strong AWS/Snowflake'},
+  // WAVE 1 — AZ (Data Analyst Assoc)
+  {name:'Rahul Udhwani',title:'Manager',dept:'Decision Sciences',clients:'AZ',dbSkill:'Moderate',track:'Data Analyst Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:'Also proposed for Professional'},
+  {name:'Manya Hegde',title:'Associate',dept:'Information Management',clients:'AZ',dbSkill:'Moderate',track:'Data Analyst Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Saachi Suvarna',title:'Associate',dept:'Information Management',clients:'AZ',dbSkill:'Moderate',track:'Data Analyst Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Ganesh Nayak',title:'Associate',dept:'Information Management',clients:'AZ',dbSkill:'Beginner',track:'Data Analyst Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  // WAVE 1 — LILLY DE (Data Engineer Assoc)
+  {name:'Vinay D S',title:'Assoc Consultant',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:'Proposed Professional (ML Prof)'},
+  {name:'Maithili Shetty K',title:'Senior Analyst',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Vanith C',title:'Senior Analyst',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Nayana N',title:'Senior Analyst',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Manoj N',title:'Assoc Consultant',dept:'Information Management',clients:'Eli Lilly',dbSkill:'Beginner',track:'Data Engineer Assoc',wave:'Wave 1',status:'Yet to Start',examDate:'',notes:'Proposed Professional (DE Prof)'},
+  // LEADERSHIP — SALES BADGES
+  {name:'Adarsh Hegde',title:'Leadership',dept:'Leadership',clients:'—',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Amith Mohandas',title:'CEO',dept:'Leadership',clients:'—',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Vasu Taunk',title:'Assoc Director',dept:'Decision Sciences',clients:'Gilead',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Shuchita Nagaraj',title:'Project Manager',dept:'Delivery',clients:'Chiesi, Gilead, Takeda',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Rishi Srivastava',title:'—',dept:'Leadership',clients:'BI',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Harsha V',title:'—',dept:'Leadership',clients:'—',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Shrikant Mani Bhaskar',title:'—',dept:'Leadership',clients:'Eli Lilly, Otsuka',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Kamal Rentala',title:'—',dept:'Leadership',clients:'AZ, Ardelyx',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Divya Singh',title:'Assoc Director',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'GTM Sales badges × 4'},
+  {name:'Anusuya Borkotoky',title:'HR Lead',dept:'HR',clients:'—',dbSkill:'—',track:'Sales Badge',wave:'Leadership',status:'Yet to Start',examDate:'',notes:'HR Lead — GTM Sales badges'},
+  // WAVE 2 — CHIESI
+  {name:'Bhavana M',title:'Senior Analyst',dept:'Information Management',clients:'Chiesi',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Manya A Jagadish',title:'Associate',dept:'Information Management',clients:'Chiesi',dbSkill:'Moderate',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Neha Mahesha',title:'Senior Analyst',dept:'Information Management',clients:'Chiesi',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Deepika Senthil Kumar',title:'Associate',dept:'Information Management',clients:'Chiesi',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  // WAVE 2 — GILEAD
+  {name:'Nidhi Ashoka Shetty',title:'Associate',dept:'Information Management',clients:'AbbVie, Gilead',dbSkill:'Beginner',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Huzair Masood Mohd',title:'Assoc Consultant',dept:'Decision Sciences',clients:'Gilead',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Himanshu Kashyap',title:'Analyst',dept:'Decision Sciences',clients:'Gilead',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sunil Choudhary',title:'Consultant',dept:'Decision Sciences',clients:'Gilead',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Vinotha R',title:'Analyst',dept:'Information Management',clients:'Gilead, Takeda',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Rounak Shrawan Suranshe',title:'—',dept:'—',clients:'Gilead, DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  // WAVE 2 — OTSUKA / TAKEDA
+  {name:'Amar Janardhan Ghodke',title:'Consultant',dept:'Information Management',clients:'Otsuka, Takeda',dbSkill:'—',track:'Data Engineer Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:'Strong Snowflake exposure'},
+  {name:'DARSHAN SADASHIVA KARKERA',title:'Associate',dept:'Information Management',clients:'Otsuka',dbSkill:'—',track:'Data Engineer Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:'Strong Snowflake Expert'},
+  {name:'Manasa Narendran',title:'Associate',dept:'Information Management',clients:'Otsuka',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Aditya Mani Bhaskar',title:'Assoc Consultant',dept:'Information Management',clients:'Otsuka',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Nikita Koli',title:'Senior Analyst',dept:'Information Management',clients:'Takeda',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sneha Prakash',title:'Senior Analyst',dept:'Information Management',clients:'Takeda',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sahiba Bohra',title:'—',dept:'—',clients:'Takeda',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  // WAVE 2 — LILLY STEWARDS
+  {name:'Praveen T',title:'Senior Analyst',dept:'Information Management',clients:'Eli Lilly',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Raksha Ramesh Naik',title:'Assoc Consultant',dept:'Information Management',clients:'Eli Lilly',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sherin Sithara M',title:'Senior Analyst',dept:'Information Management',clients:'Eli Lilly',dbSkill:'—',track:'Data Analyst Assoc',wave:'Wave 2',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Priyanka Pandey',title:'Manager',dept:'Information Management',clients:'Eli Lilly',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  // UNASSIGNED — BI / OTHERS
+  {name:'Aayush Kumar Jha',title:'Consultant',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Aditya Hegde',title:'Senior Manager',dept:'Decision Sciences',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'AjeethKumar R',title:'—',dept:'—',clients:'Ardelyx, Supernus',dbSkill:'Beginner',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Ananya Raina',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Ankit Srivastava',title:'Senior Consultant',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Anwesha Rout',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Bhojaraj Sahu',title:'App Dev Lead',dept:'Product Development',clients:'BI, DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Bindu Malhotra',title:'Manager',dept:'Strategy and Insights',clients:'BI, The Dunn Group',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Bipasha Bhowmik',title:'Senior Analyst',dept:'Information Management',clients:'AbbVie',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Darshan Desani G',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BI, The Dunn Group',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Deepali Gupta',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Malvika Sudhindra Tatti',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Mayur Balkrushna Kharche',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BI, The Dunn Group',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Mohit Manojkumar Bangad',title:'Analyst',dept:'Strategy and Insights',clients:'BMS, Arcus',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Nandhini K Mohan',title:'Manager',dept:'Information Management',clients:'Merck',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Payal Gupta',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Pothula Sree Varshini',title:'Senior Analyst',dept:'Decision Sciences',clients:'Ardelyx',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Preethi L',title:'Senior Analyst',dept:'Product Development',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Raveesh R',title:'Associate',dept:'Information Management',clients:'DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Rohit Shivanand Mugalkhod',title:'Associate',dept:'Information Management',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Samipthi Dinesh Nayak',title:'Associate',dept:'Information Management',clients:'Ardelyx, Supernus',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Srima Ailuri',title:'Associate',dept:'Information Management',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sujith P',title:'Analyst',dept:'Product Development',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sunaina Nag',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Suraj S',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Sushma Hiremath',title:'Senior Analyst',dept:'Product Development',clients:'DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Swati Nair',title:'Manager',dept:'—',clients:'BI, DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Tanya Nath Khanduja',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Tapasya Kush',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Thushar',title:'Associate',dept:'Information Management',clients:'DZ',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Umme Fazalehabiba Rudgi',title:'Assoc Consultant',dept:'Strategy and Insights',clients:'BMS',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Vasanthi Tirumala',title:'Manager',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+  {name:'Vinayak Vishnu Hulwan',title:'Senior Analyst',dept:'Strategy and Insights',clients:'BI',dbSkill:'—',track:'Unassigned',wave:'TBD',status:'Yet to Start',examDate:'',notes:''},
+];
+
+// ═══════════════════════════════════════════════════════════
+// DATA LAYER
+// ═══════════════════════════════════════════════════════════
+function loadLocal() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(LOCAL_KEY));
+    if (!stored || !stored.length) return SEED.map(s=>({...s}));
+    const names = new Set(stored.map(p=>p.name));
+    const merged = [...stored];
+    SEED.forEach(s => { if (!names.has(s.name)) merged.push({...s}); });
+    return merged;
+  } catch { return SEED.map(s=>({...s})); }
+}
+
+function saveLocal(data) {
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(data));
+}
+
+async function loadFromSheets() {
+  if (!USE_SHEETS) return null;
+  setSyncState('syncing','Syncing…');
+  if (USE_SCRIPT_RUN) {
+    return new Promise(function(resolve) {
+      google.script.run
+        .withSuccessHandler(function(data) {
+          if (data && data.error) { setSyncState('error', data.error); resolve(null); return; }
+          if (data && data.roster && data.roster.length > 0) { setSyncState('synced','Synced'); resolve(data.roster); }
+          else { setSyncState('synced','Synced (empty)'); resolve(null); }
+        })
+        .withFailureHandler(function(err) {
+          setSyncState('error', err && err.message ? err.message : 'Sync failed');
+          resolve(null);
+        })
+        .readAll();
+    });
+  }
+  try {
+    var url = scriptFetchUrl('?action=read');
+    var res = await fetch(url);
+    var text = await res.text();
+    var data = {};
+    try { data = JSON.parse(text); } catch(_) {}
+    if (!res.ok) {
+      setSyncState('error', data.error || 'Sync failed (' + res.status + ')');
+      return null;
+    }
+    if (data.error) {
+      setSyncState('error', data.error);
+      return null;
+    }
+    if (data.roster && data.roster.length > 0) {
+      setSyncState('synced','Synced');
+      return data.roster;
+    }
+    setSyncState('synced','Synced (empty)');
+    return null;
+  } catch(e) {
+    setSyncState('error', 'Sync failed');
+    console.error('Sync error:', e);
+    return null;
+  }
+}
+
+async function pushRowToSheets(person) {
+  if (!USE_SHEETS) return;
+  setSyncState('syncing','Saving…');
+  if (USE_SCRIPT_RUN) {
+    google.script.run
+      .withSuccessHandler(function() { setSyncState('synced','Saved'); })
+      .withFailureHandler(function(err) { setSyncState('error', err && err.message ? err.message : 'Save failed'); })
+      .writeRow(person.name, person);
+    return;
+  }
+  try {
+    var res = await fetch(scriptFetchUrl(SCRIPT_URL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'write', name: person.name, data: person })
+    });
+    var text = await res.text();
+    var data = {};
+    try { data = JSON.parse(text); } catch(_) {}
+    if (!res.ok) {
+      setSyncState('error', data.error || 'Save failed (' + res.status + ')');
+      return;
+    }
+    if (data.error) {
+      setSyncState('error', data.error);
+      return;
+    }
+    setSyncState('synced','Saved');
+  } catch(e) {
+    setSyncState('error', 'Save failed');
+    console.error('Save error:', e);
+  }
+}
+
+async function pushAllToSheets() {
+  if (!USE_SHEETS) return;
+  setSyncState('syncing','Pushing all…');
+  if (USE_SCRIPT_RUN) {
+    google.script.run
+      .withSuccessHandler(function() { setSyncState('synced','All synced'); })
+      .withFailureHandler(function(err) { setSyncState('error', err && err.message ? err.message : 'Push failed'); })
+      .writeAll(roster);
+    return;
+  }
+  try {
+    var res = await fetch(scriptFetchUrl(SCRIPT_URL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ action: 'writeAll', roster })
+    });
+    var text = await res.text();
+    var data = {};
+    try { data = JSON.parse(text); } catch(_) {}
+    if (!res.ok || data.error) {
+      setSyncState('error', data.error || 'Push failed (' + res.status + ')');
+      return;
+    }
+    setSyncState('synced','All synced');
+  } catch(e) {
+    setSyncState('error','Push failed');
+    console.error('Push error:', e);
+  }
+}
+
+function setSyncState(state, label) {
+  const dot = document.getElementById('syncDot');
+  const lbl = document.getElementById('syncLabel');
+  dot.className = 'sync-dot ' + state;
+  lbl.textContent = label;
+}
+
+async function syncNow() {
+  const remote = await loadFromSheets();
+  if (remote) {
+    const names = new Set(remote.map(p=>p.name));
+    const merged = [...remote];
+    SEED.forEach(s => { if (!names.has(s.name)) merged.push({...s}); });
+    roster = merged;
+    saveLocal(roster);
+    renderRoster();
+    updateDashboard();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SETUP
+// ═══════════════════════════════════════════════════════════
+function skipSetup() {
+  document.getElementById('setupOverlay').style.display = 'none';
+  setSyncState('','Local mode');
+}
+
+async function confirmSetup() {
+  const url = document.getElementById('scriptUrlInput').value.trim();
+  if (!url.includes('script.google.com')) { alert('Please paste a valid Apps Script Web App URL.'); return; }
+  SCRIPT_URL = url;
+  USE_SHEETS = true;
+  localStorage.setItem(SCRIPT_KEY, url);
+  document.getElementById('setupOverlay').style.display = 'none';
+  await syncNow();
+  await pushAllToSheets();
+}
+
+// ═══════════════════════════════════════════════════════════
+// BADGE HELPERS
+// ═══════════════════════════════════════════════════════════
+const STATUS_STYLE = {
+  'Yet to Start': 'b-gray',
+  'In Progress':  'b-blue',
+  'Mock Exam Done':'b-yellow',
+  'Exam Booked':  'b-purple',
+  'Completed':    'b-green',
+  'Failed - Retaking':'b-red'
+};
+const TRACK_STYLE = {
+  'Data Analyst Assoc':'b-orange','Data Engineer Assoc':'b-blue',
+  'Data Engineer Prof':'b-orange','Gen AI Assoc':'b-purple',
+  'ML Assoc':'b-purple','ML Prof':'b-purple','Sales Badge':'b-yellow','Unassigned':'b-gray'
+};
+const SKILL_STYLE = { 'Expert':'b-green','Moderate':'b-orange','Beginner':'b-gray','—':'b-gray' };
+
+function badge(text, cls) { return `<span class="badge ${cls}">${text}</span>`; }
+function skillBadge(s) { return badge(s||'—', SKILL_STYLE[s] || 'b-gray'); }
+
+// ═══════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function updateDashboard() {
+  const counts = {}; STATUSES.forEach(s=>counts[s]=0);
+  let assocDone=0, profDone=0, badgeDone=0, inProg=0, booked=0, done=0, unas=0;
+  const trackC = {};
+  const waveTotal = {}; const waveDone = {};
+  WAVES.forEach(w=>{ waveTotal[w]=0; waveDone[w]=0; });
+  let assocTotal=0, profTotal=0, badgeTotal=0;
+
+  roster.forEach(p => {
+    counts[p.status] = (counts[p.status]||0)+1;
+    if (p.status==='Completed') {
+      done++;
+      if (p.track==='Sales Badge') badgeDone++;
+      else if (['Data Engineer Prof','ML Prof'].includes(p.track)) profDone++;
+      else if (p.track!=='Unassigned') assocDone++;
+    }
+    if (['In Progress','Mock Exam Done'].includes(p.status)) inProg++;
+    if (p.status==='Exam Booked') booked++;
+    if (p.track==='Unassigned') unas++;
+    if (p.track!=='Unassigned') {
+      trackC[p.track]=(trackC[p.track]||0)+1;
+      if (['Data Analyst Assoc','Data Engineer Assoc','Gen AI Assoc','ML Assoc'].includes(p.track)) assocTotal++;
+      else if (['Data Engineer Prof','ML Prof'].includes(p.track)) profTotal++;
+      else if (p.track==='Sales Badge') badgeTotal++;
+    }
+    if (p.wave && p.wave!=='TBD' && p.track!=='Unassigned') {
+      waveTotal[p.wave] = (waveTotal[p.wave]||0)+1;
+      if (p.status==='Completed') waveDone[p.wave] = (waveDone[p.wave]||0)+1;
+    }
+  });
+
+  const ap=Math.min(assocDone*.5,15), pp=Math.min(profDone*2,20), bp=Math.min(badgeDone*1.5,15);
+  const total=ap+pp+bp;
+  const pctToGoal = Math.round((total/60)*100);
+
+  const pct=(v,max)=>Math.min((v/max)*100,100)+'%';
+  const $ = id=>document.getElementById(id);
+  if ($('d-pts-hero')) $('d-pts-hero').textContent = total % 1 === 0 ? total : total.toFixed(1);
+  if ($('d-pts-sub')) $('d-pts-sub').textContent = `of 60 target · ${pctToGoal}% to goal`;
+  const ring = $('d-ring');
+  if (ring) ring.style.setProperty('--p', Math.min(pctToGoal, 100));
+  const seg = (id, v) => { const el = $(id); if (el) el.style.width = pct(v, 60); };
+  seg('d-seg-assoc', ap);
+  seg('d-seg-prof', pp);
+  seg('d-seg-badge', bp);
+  seg('d-seg-other', 0);
+  $('d-done').textContent = done;   $('d-done-bar').style.width  = pct(done,40);
+  $('d-prog').textContent = inProg; $('d-prog-bar').style.width  = pct(inProg,40);
+  $('d-booked').textContent=booked; $('d-booked-bar').style.width= pct(booked,40);
+  $('d-unas').textContent  = unas;  $('d-unas-bar').style.width  = pct(unas,roster.length);
+
+  $('d-assoc-pts').textContent = ap % 1===0?ap:ap.toFixed(1);
+  $('d-assoc-n').textContent   = assocDone;
+  $('d-assoc-bar').style.width = pct(ap,15);
+  if ($('d-assoc-total')) $('d-assoc-total').textContent = assocTotal;
+
+  $('d-prof-pts').textContent = pp % 1===0?pp:pp.toFixed(1);
+  $('d-prof-n').textContent   = profDone;
+  $('d-prof-bar').style.width = pct(pp,20);
+  if ($('d-prof-total')) $('d-prof-total').textContent = profTotal;
+
+  $('d-badge-pts').textContent = bp % 1===0?bp:bp.toFixed(1);
+  $('d-badge-n').textContent   = badgeDone;
+  $('d-badge-bar').style.width = pct(bp,15);
+  if ($('d-badge-total')) $('d-badge-total').textContent = badgeTotal;
+
+  const statusColors = {
+    'Yet to Start':'var(--text3)','In Progress':'var(--blue)','Mock Exam Done':'var(--yellow)',
+    'Exam Booked':'var(--purple)','Completed':'var(--green)','Failed - Retaking':'var(--red)'
+  };
+  $('d-status-dist').innerHTML = STATUSES.map(s=>{
+    const n=counts[s]||0, pct2=Math.round((n/roster.length)*100);
+    return `<div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+        <span style="font-size:var(--text-sm);font-weight:500">${s}</span>
+        <span style="font-size:var(--text-sm);font-weight:700;color:${statusColors[s]}">${n}</span>
+      </div>
+      <div class="pbar" style="height:4px"><div class="pbar-fill" style="background:${statusColors[s]};width:${pct2}%"></div></div>
+    </div>`;
+  }).join('');
+
+  const tColors={'Data Analyst Assoc':'var(--accent)','Data Engineer Assoc':'var(--blue)','Data Engineer Prof':'var(--accent)','Gen AI Assoc':'var(--purple)','ML Assoc':'var(--purple)','ML Prof':'var(--purple)','Sales Badge':'var(--yellow)'};
+  $('d-track-dist').innerHTML = Object.entries(trackC).sort((a,b)=>b[1]-a[1]).map(([t,c])=>
+    `<div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:var(--text-sm);color:var(--text2);font-weight:500">${t}</span>
+      <span style="font-size:var(--text-sm);font-weight:700;color:${tColors[t]||'var(--text)'}">${c}</span>
+    </div>`
+  ).join('');
+
+  const waveOrder = ['Professional','Wave 1','Leadership','Wave 2'];
+  const waveLabels = { 'Professional':'Professional', 'Wave 1':'Wave 1', 'Wave 2':'Wave 2', 'Leadership':'Leadership' };
+  $('d-wave-dist').innerHTML = waveOrder.filter(w=>waveTotal[w]>0).map(w=>{
+    const tot = waveTotal[w], completed = waveDone[w]||0, pctW = tot ? Math.round((completed/tot)*100) : 0;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span style="font-size:var(--text-sm);color:var(--text2);font-weight:500">${waveLabels[w]||w}</span>
+      <span style="font-size:var(--text-sm);font-weight:700;color:var(--green)">${completed}/${tot}</span>
+      <div class="pbar" style="flex:1;max-width:100px;height:4px"><div class="pbar-fill" style="background:var(--green);width:${pctW}%"></div></div>
+    </div>`;
+  }).join('') || '<div style="font-size:var(--text-sm);color:var(--text3)">No wave data yet</div>';
+
+  const failed = counts['Failed - Retaking']||0;
+  const attEl = $('d-attention'); const attText = $('d-attention-text');
+  if (attEl && attText) {
+    const parts = [];
+    if (unas>0) parts.push(`${unas} unassigned`);
+    if (failed>0) parts.push(`${failed} failed – retaking`);
+    if (parts.length) { attEl.style.display='flex'; attText.textContent = 'Attention: ' + parts.join(' · ') + '. See Full Roster to act.'; }
+    else { attEl.style.display='none'; }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ROSTER
+// ═══════════════════════════════════════════════════════════
+function applyQuickFilter(qf) {
+  document.querySelectorAll('.quick-filters .chip').forEach(c=>c.classList.remove('active'));
+  const el = document.querySelector('.quick-filters .chip[data-qf="'+qf+'"]');
+  if (el) el.classList.add('active');
+  const st = document.getElementById('f-status');
+  const tr = document.getElementById('f-track');
+  if (qf==='all') { tr.value=''; st.value=''; }
+  else if (qf==='unassigned') { tr.value='Unassigned'; st.value=''; }
+  else if (qf==='inprogress') { tr.value=''; st.value='In Progress'; }
+  else if (qf==='booked') { tr.value=''; st.value='Exam Booked'; }
+  else if (qf==='completed') { tr.value=''; st.value='Completed'; }
+  else if (qf==='failed') { tr.value=''; st.value='Failed - Retaking'; }
+  renderRoster();
+}
+function clearQuickFilter() {
+  document.querySelectorAll('.quick-filters .chip').forEach(c=>c.classList.remove('active'));
+}
+function renderRoster() {
+  const q   = document.getElementById('roster-search').value.toLowerCase();
+  const fT  = document.getElementById('f-track').value;
+  const fW  = document.getElementById('f-wave').value;
+  const fS  = document.getElementById('f-status').value;
+
+  document.querySelectorAll('.quick-filters .chip').forEach(c=>{
+    const qf = c.getAttribute('data-qf');
+    let on = false;
+    if (qf==='all' && !fT && !fS) on=true;
+    else if (qf==='unassigned' && fT==='Unassigned') on=true;
+    else if (qf==='inprogress' && fS==='In Progress') on=true;
+    else if (qf==='booked' && fS==='Exam Booked') on=true;
+    else if (qf==='completed' && fS==='Completed') on=true;
+    else if (qf==='failed' && fS==='Failed - Retaking') on=true;
+    c.classList.toggle('active', on);
+  });
+
+  const filtered = roster.filter(p => {
+    const hay = (p.name+p.title+p.dept+p.clients+p.dbSkill+p.notes).toLowerCase();
+    if (q && !hay.includes(q)) return false;
+    if (fT && p.track!==fT) return false;
+    if (fW && p.wave!==fW)   return false;
+    if (fS && p.status!==fS) return false;
+    return true;
+  }).sort((a,b) => {
+    const au=a.track==='Unassigned'?1:0, bu=b.track==='Unassigned'?1:0;
+    if (au!==bu) return au-bu;
+    const wA=WAVE_ORDER[a.wave]??50, wB=WAVE_ORDER[b.wave]??50;
+    if (wA!==wB) return wA-wB;
+    return (TRACK_ORDER[a.track]??50)-(TRACK_ORDER[b.track]??50);
+  });
+
+  document.getElementById('roster-body').innerHTML = filtered.map(p => {
+    const i = roster.indexOf(p);
+    return `<tr id="r${i}">
+      <td style="font-size:11px;color:var(--text3);font-weight:600">${i+1}</td>
+      <td style="font-weight:600;white-space:nowrap">${p.name}</td>
+      <td style="font-size:12px;color:var(--text2)">${p.title||'—'}</td>
+      <td style="font-size:12px">${p.clients||'—'}</td>
+      <td>${skillBadge(p.dbSkill||'—')}</td>
+      <td><select class="sel" id="tk${i}" onchange="scheduleAutoSave(${i})" style="min-width:155px">${TRACKS.map(t=>`<option${p.track===t?' selected':''}>${t}</option>`).join('')}</select></td>
+      <td><select class="sel" id="wv${i}" onchange="scheduleAutoSave(${i})" style="min-width:105px">${WAVES.map(w=>`<option${p.wave===w?' selected':''}>${w}</option>`).join('')}</select></td>
+      <td><select class="sel" id="st${i}" onchange="scheduleAutoSave(${i})" style="min-width:150px">${STATUSES.map(s=>`<option${p.status===s?' selected':''}>${s}</option>`).join('')}</select></td>
+      <td><input class="inp" type="date" id="dt${i}" value="${p.examDate||''}" onchange="scheduleAutoSave(${i})" style="width:128px"></td>
+      <td><input class="inp" type="text" id="nt${i}" value="${(p.notes||'').replace(/"/g,'&quot;')}" onchange="scheduleAutoSave(${i})" placeholder="notes…" style="width:160px"></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('roster-count').textContent = `Showing ${filtered.length} of ${roster.length} people`;
+  document.getElementById('roster-total').textContent = `${roster.length} people`;
+
+  syncRosterHorizontalScroll();
+}
+
+function syncRosterHorizontalScroll() {
+  const strip = document.getElementById('roster-scroll-strip');
+  const inner = document.getElementById('roster-scroll-inner');
+  const wrap = document.getElementById('roster-tbl-wrap');
+  const table = document.getElementById('roster-table');
+  if (!strip || !inner || !wrap || !table) return;
+  inner.style.width = table.scrollWidth + 'px';
+  if (strip._rosterScrollSynced) return;
+  strip._rosterScrollSynced = true;
+  strip.addEventListener('scroll', function() { wrap.scrollLeft = strip.scrollLeft; });
+  wrap.addEventListener('scroll', function() { strip.scrollLeft = wrap.scrollLeft; });
+}
+
+function markDirty(i) {
+  const r = document.getElementById(`r${i}`);
+  if (r) r.classList.add('row-dirty');
+}
+
+var autoSaveTimeouts = {};
+var AUTO_SAVE_DELAY_MS = 600;
+function scheduleAutoSave(i) {
+  markDirty(i);
+  if (autoSaveTimeouts[i] != null) clearTimeout(autoSaveTimeouts[i]);
+  autoSaveTimeouts[i] = setTimeout(function() {
+    delete autoSaveTimeouts[i];
+    saveRow(i);
+  }, AUTO_SAVE_DELAY_MS);
+}
+
+function saveAllNow() {
+  // Commit any pending edits visible in the table before pushing.
+  try {
+    Object.keys(autoSaveTimeouts).forEach(function(k) {
+      clearTimeout(autoSaveTimeouts[k]);
+      delete autoSaveTimeouts[k];
+    });
+  } catch (_) {}
+  for (let i = 0; i < roster.length; i++) {
+    if (document.getElementById(`tk${i}`)) {
+      roster[i].track    = document.getElementById(`tk${i}`).value;
+      roster[i].wave     = document.getElementById(`wv${i}`).value;
+      roster[i].status   = document.getElementById(`st${i}`).value;
+      roster[i].examDate = document.getElementById(`dt${i}`).value;
+      roster[i].notes    = document.getElementById(`nt${i}`).value;
+    }
+  }
+  saveLocal(roster);
+  updateDashboard();
+  return pushAllToSheets();
+}
+
+async function saveRow(i) {
+  roster[i].track    = document.getElementById(`tk${i}`).value;
+  roster[i].wave     = document.getElementById(`wv${i}`).value;
+  roster[i].status   = document.getElementById(`st${i}`).value;
+  roster[i].examDate = document.getElementById(`dt${i}`).value;
+  roster[i].notes    = document.getElementById(`nt${i}`).value;
+  saveLocal(roster);
+  updateDashboard();
+  const r = document.getElementById(`r${i}`);
+  if (r) {
+    r.classList.remove('row-dirty');
+    r.classList.add('row-saved');
+    setTimeout(()=>r.classList.remove('row-saved'), 1000);
+  }
+  await pushRowToSheets(roster[i]);
+}
+
+// ═══════════════════════════════════════════════════════════
+// CSV
+// ═══════════════════════════════════════════════════════════
+function downloadCSV() {
+  const cols=['#','Name','Title','Clients','DB Skill','Cert Track','Wave','Status','Exam Date','Notes'];
+  const rows=roster.map((p,i)=>[i+1,p.name,p.title||'',p.clients||'',p.dbSkill||'',p.track,p.wave,p.status,p.examDate||'',p.notes||'']);
+  exportCSV([cols,...rows],'DZ_CertRoster_'+new Date().toISOString().slice(0,10)+'.csv');
+}
+function downloadSnowCSV() {
+  const cols=['Name','Client','Snowflake Skill','DB Skill','AWS Skill','Proposed Track','Priority'];
+  const rows=[['Srikar Sitaram','Lilly','Moderate','Beginner+','Expert','Core → Advanced DE','High'],['Darshan Sadashiva','Otsuka/Takeda','Expert','—','Moderate','Core → Advanced Architect','High'],['Nidhi Ashoka Shetty','AbbVie/Gilead','Moderate','Beginner','—','SnowPro Core','Medium'],['Manasa Narendran','Otsuka/Takeda','Moderate','—','Moderate','Core → Cortex AI','Medium'],['Rakshith B H','AZ/AbbVie','Moderate','Moderate','—','SnowPro Core','Medium'],['Manoj N','Lilly','Moderate','Beginner','Expert','Core → Advanced DE','Medium'],['Amar Janardhan','Otsuka/Takeda','Moderate','—','Expert','SnowPro Core','TBD'],['Manya A Jagadish','AZ/Chiesi','Beginner','Moderate','—','TBD after Databricks','TBD']];
+  exportCSV([cols,...rows],'DZ_Snowflake_'+new Date().toISOString().slice(0,10)+'.csv');
+}
+function exportCSV(rows,filename) {
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})),download:filename});
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAV + MISC
+// ═══════════════════════════════════════════════════════════
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (id==='roster') renderRoster();
+}
+
+function copyEmail(btn) {
+  navigator.clipboard.writeText(document.getElementById('email-body').innerText).then(()=>{
+    btn.textContent='Copied!'; setTimeout(()=>btn.textContent='Copy',2000);
+  });
+}
+
+function toggleScriptCode(btn) {
+  const body = document.getElementById('codeShellBody');
+  const isOpen = body.classList.toggle('open');
+  btn.textContent = isOpen ? '▴ Hide code' : '▾ Show code';
+}
+
+function copyScriptCode(btn) {
+  const codeEl = document.getElementById('appsScriptCode');
+  const text = codeEl ? codeEl.textContent : '';
+  if (!text) return;
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = original; }, 1800);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// THEME (light / dark)
+// ═══════════════════════════════════════════════════════════
+const THEME_KEY = 'dz_theme';
+function applyTheme(theme) {
+  const isLight = theme === 'light';
+  document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+  try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  if (icon) icon.textContent = isLight ? '🌙' : '☀️';
+  if (label) label.textContent = isLight ? 'Dark' : 'Light';
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'light' ? 'dark' : 'light');
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+let roster = loadLocal();
+
+// Apply saved theme (default dark)
+(function applySavedTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  } catch (_) { applyTheme('light'); }
+})();
+
+// Always hide setup overlay and go straight to dashboard
+document.getElementById('setupOverlay').style.display = 'none';
+setSyncState('synced','Connected');
+
+(async function init() {
+  await syncNow();
+  if (!USE_SHEETS) setSyncState('synced', 'Local only');
+  updateDashboard();
+  renderRoster();
+})();
+</script>
+</body>
+</html>
